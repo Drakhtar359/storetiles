@@ -55,21 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'features.f4.desc': 'Professional tile adhesives, spacing tools, and grout.',
       'origins.subtitle': 'Global Sourcing',
       'origins.title': 'Curated From Around the World',
-      'origins.lead': 'We partner directly with leading tile manufacturers across seven countries to bring certified quality, diverse textures, and architectural elegance to Lebanon.',
-      'origins.spain.name': 'Spain',
-      'origins.spain.desc': 'Architectural Ceramics & Porcelain',
-      'origins.italy.name': 'Italy',
-      'origins.italy.desc': 'Luxury Porcelain & Marble Finishes',
-      'origins.egypt.name': 'Egypt',
-      'origins.egypt.desc': 'Natural Stone & Classic Ceramics',
-      'origins.libya.name': 'Libya',
-      'origins.libya.desc': 'Durable Flooring & Ceramic Lines',
-      'origins.saudi.name': 'Saudi Arabia',
-      'origins.saudi.desc': 'High-Strength Porcelain & Granite',
-      'origins.china.name': 'China',
-      'origins.china.desc': 'Large-Format Slabs & Modern Designs',
-      'origins.india.name': 'India',
-      'origins.india.desc': 'Glazed Vitrified & Polished Porcelain',
       'contact.subtitle': 'Showroom Location',
       'contact.title': 'Visit Our Showroom',
       'contact.lead': 'Come feel the organic textures, examine the veining, and inspect custom tiles in person.',
@@ -131,21 +116,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'features.f4.desc': 'لواصق بلاط احترافية، أدوات فواصل، ومواد حشو.',
       'origins.subtitle': 'مصادرنا العالمية',
       'origins.title': 'مختارة بعناية من حول العالم',
-      'origins.lead': 'نتعاون مباشرة مع أبرز مصانع البلاط في سبع دول لنوفّر في لبنان جودة معتمدة، خامات متنوّعة، وأناقة معمارية راقية.',
-      'origins.spain.name': 'إسبانيا',
-      'origins.spain.desc': 'سيراميك وبورسلان معماري فاخر',
-      'origins.italy.name': 'إيطاليا',
-      'origins.italy.desc': 'بورسلان راقٍ وتشطيبات رخامية',
-      'origins.egypt.name': 'مصر',
-      'origins.egypt.desc': 'حجر طبيعي وسيراميك كلاسيكي',
-      'origins.libya.name': 'ليبيا',
-      'origins.libya.desc': 'أرضيات متينة ومجموعات سيراميك',
-      'origins.saudi.name': 'المملكة العربية السعودية',
-      'origins.saudi.desc': 'بورسلان عالي المتانة وغرانيت',
-      'origins.china.name': 'الصين',
-      'origins.china.desc': 'ألواح كبيرة الحجم وتصاميم عصرية',
-      'origins.india.name': 'الهند',
-      'origins.india.desc': 'بورسلان مزجّج ومصقول عالي الجودة',
       'contact.subtitle': 'موقع صالة العرض',
       'contact.title': 'زوروا صالة العرض',
       'contact.lead': 'تفضّلوا لتلمسوا الملمس الطبيعي، وتتأملوا تفاصيل العروق، وتعاينوا البلاط المخصّص عن قرب.',
@@ -640,7 +610,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const featuresWrap = document.getElementById('heritage-features');
   const featuresSpineFill = document.getElementById('mobile-features-spine-fill');
   const featureItems = Array.from(document.querySelectorAll('.heritage-features .feature-item'));
-  const originCards = Array.from(document.querySelectorAll('#origins .origin-card'));
   const contactItems = Array.from(document.querySelectorAll('#contact .contact-item'));
   const mapContainer = document.querySelector('#contact .map-container');
   const heroImageWrapper = document.querySelector('.hero-image-wrapper');
@@ -702,38 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // 3. Scroll-reactive Tile Origins cards (row-by-row spotlight wave on mobile)
-    if (originCards.length > 0) {
-      let closestOriginCenter = null;
-      let closestOriginDist = Infinity;
-
-      originCards.forEach(card => {
-        const rect = card.getBoundingClientRect();
-        if (rect.top < vh * 0.92) {
-          card.classList.add('is-inview');
-        }
-        if (rect.top < vh * 0.82 && rect.bottom > vh * 0.18) {
-          const centerY = rect.top + rect.height / 2;
-          const dist = Math.abs(centerY - focalY);
-          if (dist < closestOriginDist) {
-            closestOriginDist = dist;
-            closestOriginCenter = centerY;
-          }
-        }
-      });
-
-      originCards.forEach(card => {
-        if (closestOriginCenter === null) {
-          card.classList.remove('is-active');
-          return;
-        }
-        const rect = card.getBoundingClientRect();
-        const centerY = rect.top + rect.height / 2;
-        card.classList.toggle('is-active', Math.abs(centerY - closestOriginCenter) < 40);
-      });
-    }
-
-    // 4. Scroll-reactive Contact items & Google Map focus
+    // 3. Scroll-reactive Contact items & Google Map focus
     let closestContact = null;
     let closestContactDist = Infinity;
     contactItems.forEach(item => {
