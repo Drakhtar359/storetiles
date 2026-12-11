@@ -324,8 +324,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 1. Scroll-drawn vertical spine & card spotlight through Features 01 -> 06
     if (featuresWrap && featuresSpineFill && featureItems.length > 0) {
+      const spineEl = featuresSpineFill.parentElement;
+      const firstItem = featureItems[0];
+      const lastItem = featureItems[featureItems.length - 1];
       const wrapRect = featuresWrap.getBoundingClientRect();
-      const spineProgress = Math.max(0, Math.min(1, (focalY - wrapRect.top) / Math.max(1, wrapRect.height)));
+      const firstCenter = firstItem.offsetTop + firstItem.offsetHeight / 2;
+      const lastCenter = lastItem.offsetTop + lastItem.offsetHeight / 2;
+      const spineHeight = Math.max(1, lastCenter - firstCenter);
+
+      if (spineEl) {
+        spineEl.style.top = `${firstCenter}px`;
+        spineEl.style.bottom = 'auto';
+        spineEl.style.height = `${spineHeight}px`;
+      }
+
+      const spineTopViewport = wrapRect.top + firstCenter;
+      const spineProgress = Math.max(0, Math.min(1, (focalY - spineTopViewport) / spineHeight));
       featuresSpineFill.style.transform = `scaleY(${spineProgress.toFixed(4)})`;
 
       let closestItem = null;

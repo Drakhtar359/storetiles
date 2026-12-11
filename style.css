@@ -1798,8 +1798,9 @@ html[dir="rtl"] .whatsapp-float {
 @media (max-width: 768px) {
   /* 1. Interactive Scroll-Drawn Spine & Reactive Feature Cards (01 - 06) */
   .heritage-features {
+    display: flex !important;
+    flex-direction: column;
     position: relative;
-    grid-template-columns: 1fr !important;
     gap: 1.15rem !important;
     padding-left: 28px;
     margin-top: 2rem;
@@ -1815,16 +1816,19 @@ html[dir="rtl"] .whatsapp-float {
     position: absolute;
     top: 34px;
     bottom: 34px;
-    left: 9px;
+    left: 10px;
     width: 2px;
+    transform: translateX(-50%);
     background-color: rgba(80, 123, 140, 0.18);
     border-radius: 2px;
     overflow: hidden;
+    z-index: 1;
   }
 
   html[dir="rtl"] .mobile-features-spine {
     left: auto;
-    right: 9px;
+    right: 10px;
+    transform: translateX(50%);
   }
 
   .mobile-features-spine-fill {
@@ -1848,18 +1852,18 @@ html[dir="rtl"] .whatsapp-float {
                 background-color 0.35s ease;
   }
 
-  /* Timeline dot centered precisely on the 2px spine (center = 10px from container edge) */
+  /* Timeline dot centered precisely on the 2px spine (both centered at 10px from container edge) */
   .heritage-features .feature-item::before {
     content: '';
     position: absolute;
-    left: -25px;
+    left: -19px;
     top: 50%;
     width: 12px;
     height: 12px;
     border-radius: 50%;
     background-color: var(--bg-card);
     border: 2px solid rgba(80, 123, 140, 0.4);
-    transform: translateY(-50%) scale(0.92);
+    transform: translate(-50%, -50%) scale(0.92);
     transform-origin: center;
     transition: background-color 0.35s ease,
                 border-color 0.35s ease,
@@ -1870,13 +1874,18 @@ html[dir="rtl"] .whatsapp-float {
 
   html[dir="rtl"] .heritage-features .feature-item::before {
     left: auto;
-    right: -25px;
+    right: -19px;
+    transform: translate(50%, -50%) scale(0.92);
   }
 
   .heritage-features .feature-item.is-passed::before {
     background-color: var(--accent);
     border-color: var(--accent);
-    transform: translateY(-50%) scale(1);
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  html[dir="rtl"] .heritage-features .feature-item.is-passed::before {
+    transform: translate(50%, -50%) scale(1);
   }
 
   .heritage-features .feature-item.is-active {
@@ -1890,7 +1899,11 @@ html[dir="rtl"] .whatsapp-float {
     background-color: var(--accent);
     border-color: #ffffff;
     box-shadow: 0 0 0 4px rgba(80, 123, 140, 0.28);
-    transform: translateY(-50%) scale(1.2);
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+
+  html[dir="rtl"] .heritage-features .feature-item.is-active::before {
+    transform: translate(50%, -50%) scale(1.2);
   }
 
   .heritage-features .feature-number {
