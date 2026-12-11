@@ -1869,3 +1869,81 @@ html[dir="rtl"] .whatsapp-float {
     left: 20px;
   }
 }
+
+/* --- MOBILE-ONLY SCROLL-FOLLOWING GEOMETRIC TILE ACCENT --- */
+.mobile-scroll-follower {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-scroll-follower {
+    display: block;
+    position: fixed;
+    top: 100px;
+    bottom: 92px;
+    right: 8px;
+    width: 30px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 950;
+  }
+
+  html[dir="rtl"] .mobile-scroll-follower {
+    right: auto;
+    left: 8px;
+  }
+
+  .mobile-scroll-track {
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background-color: rgba(80, 123, 140, 0.14);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .mobile-scroll-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(80, 123, 140, 0.25), rgba(80, 123, 140, 0.65));
+    transform-origin: top center;
+    transform: scaleY(0);
+    will-change: transform;
+  }
+
+  .mobile-scroll-tile {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.62;
+    filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.14));
+    transition: opacity 0.28s ease, filter 0.28s ease;
+    will-change: transform;
+  }
+
+  .mobile-scroll-follower.is-scrolling .mobile-scroll-tile {
+    opacity: 0.96;
+    filter: drop-shadow(0 4px 12px rgba(80, 123, 140, 0.34));
+  }
+
+  .tile-outer-group,
+  .tile-inner-group {
+    transform-origin: 20px 20px;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-outer-group,
+  .tile-inner-group {
+    transform: none !important;
+  }
+}

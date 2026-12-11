@@ -602,4 +602,95 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // --- MOBILE-ONLY SCROLL-FOLLOWING GEOMETRIC TILE ACCENT ---
+  const mobileFollower = document.getElementById('mobile-scroll-follower');
+  const mobileTile = document.getElementById('mobile-scroll-tile');
+  const mobileFill = document.getElementById('mobile-scroll-fill');
+  const mobileTileOuter = document.getElementById('mobile-tile-outer');
+  const mobileTileInner = document.getElementById('mobile-tile-inner');
+
+  if (mobileFollower && mobileTile && mobileFill) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let rafId = null;
+    let scrollIdleTimer = null;
+
+    function getScrollProgress() {
+      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      return Math.max(0, Math.min(1, window.scrollY / scrollable));
+    }
+
+    function renderMobileFollower(progress) {
+      const travelY = Math.max(0, mobileFollower.clientHeight - mobileTile.offsetHeight);
+      const y = progress * travelY;
+      const isScrolling = mobileFollower.classList.contains('is-scrolling');
+      const scale = isScrolling && !prefersReducedMotion ? 1.08 : 1;
+
+      mobileTile.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale})`;
+      mobileFill.style.transform = `scaleY(${progress.toFixed(4)})`;
+
+      if (!prefersReducedMotion && mobileTileOuter && mobileTileInner) {
+        const outerDeg = 45 + progress * 360;
+        const innerDeg = -progress * 180;
+        mobileTileOuter.setAttribute('transform', `rotate(${outerDeg.toFixed(2)} 20 20)`);
+        mobileTileInner.setAttribute('transform', `rotate(${innerDeg.toFixed(2)} 20 20)`);
+      }
+    }
+
+    function tickFollower() {
+      if (window.innerWidth > 768) {
+        rafId = null;
+        return;
+      }
+
+      const diff = targetProgress - currentProgress;
+      if (Math.abs(diff) < 0.0005) {
+        currentProgress = targetProgress;
+        renderMobileFollower(currentProgress);
+        rafId = null;
+        return;
+      }
+
+      currentProgress += diff * 0.14;
+      renderMobileFollower(currentProgress);
+      rafId = requestAnimationFrame(tickFollower);
+    }
+
+    function onMobileScroll() {
+      if (window.innerWidth > 768) return;
+
+      targetProgress = getScrollProgress();
+      mobileFollower.classList.add('is-scrolling');
+
+      clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = setTimeout(() => {
+        mobileFollower.classList.remove('is-scrolling');
+        if (!rafId) {
+          renderMobileFollower(currentProgress);
+        }
+      }, 220);
+
+      if (!rafId) {
+        rafId = requestAnimationFrame(tickFollower);
+      }
+    }
+
+    // Set initial position on mobile load
+    if (window.innerWidth <= 768) {
+      targetProgress = getScrollProgress();
+      currentProgress = targetProgress;
+      renderMobileFollower(currentProgress);
+    }
+
+    window.addEventListener('scroll', onMobileScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth <= 768) {
+        targetProgress = getScrollProgress();
+        currentProgress = targetProgress;
+        renderMobileFollower(currentProgress);
+      }
+    }, { passive: true });
+  }
+
 });
