@@ -618,44 +618,118 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // --- HERO SCROLL-DRIVEN CORNER-TO-CORNER TILING SQUARE ---
+  const heroTilingFrame = document.getElementById('hero-tiling-frame');
+  const heroTilingGrid = document.getElementById('hero-tiling-grid');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (heroTilingFrame && heroTilingGrid) {
+    const GRID_SIZE = 6;
+    const finishMap = {
+      m: 'tile-finish-marble',
+      a: 'tile-finish-aqua',
+      i: 'tile-finish-mist',
+      s: 'tile-finish-sand',
+      d: 'tile-finish-slate'
+    };
+    const tilePattern = [
+      'a', 'm', 's', 'm', 'i', 'm',
+      'm', 'i', 'm', 'a', 's', 'd',
+      's', 'm', 'd', 'i', 'm', 's',
+      'm', 'a', 'i', 'm', 's', 'm',
+      'i', 's', 'm', 's', 'a', 'i',
+      'm', 'd', 's', 'm', 'i', 'a'
+    ];
+
+    const tileCells = [];
+    for (let r = 0; r < GRID_SIZE; r++) {
+      for (let c = 0; c < GRID_SIZE; c++) {
+        const idx = r * GRID_SIZE + c;
+        const cell = document.createElement('div');
+        cell.className = `hero-tile-cell ${finishMap[tilePattern[idx]] || 'tile-finish-marble'}`;
+        heroTilingGrid.appendChild(cell);
+        tileCells.push({
+          el: cell,
+          diag: r + c,
+          col: c
+        });
+      }
+    }
+
+    // Order strictly from starting corner (0,0) diagonally toward opposite corner (5,5)
+    const orderedTiles = tileCells
+      .slice()
+      .sort((a, b) => (a.diag - b.diag) || (a.col - b.col));
+
+    const INITIAL_CORNER_TILES = 3; // Top-left starter corner already laid at scroll 0
+    let tilingScheduled = false;
+
+    function updateHeroTiling() {
+      tilingScheduled = false;
+
+      if (prefersReducedMotion) {
+        orderedTiles.forEach(t => t.el.classList.add('is-laid'));
+        return;
+      }
+
+      const vh = window.innerHeight;
+      let progress = 0;
+
+      if (window.innerWidth > 768) {
+        // Desktop: fill smoothly over the first ~42% viewport scroll while hero is in clear view
+        const maxScroll = Math.max(220, Math.min(360, vh * 0.42));
+        progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      } else {
+        // Mobile: fill corner-to-corner as the square rises into focus on screen
+        const frameDocTop = heroTilingFrame.getBoundingClientRect().top + window.scrollY;
+        const startY = Math.max(0, frameDocTop - vh * 0.78);
+        const endY = Math.max(startY + 200, frameDocTop - 135);
+        progress = Math.max(0, Math.min(1, (window.scrollY - startY) / (endY - startY)));
+      }
+
+      const laidCount = Math.round(
+        INITIAL_CORNER_TILES + progress * (orderedTiles.length - INITIAL_CORNER_TILES)
+      );
+
+      for (let i = 0; i < orderedTiles.length; i++) {
+        orderedTiles[i].el.classList.toggle('is-laid', i < laidCount);
+      }
+
+      heroTilingFrame.classList.toggle('is-complete', laidCount >= orderedTiles.length);
+    }
+
+    function scheduleHeroTiling() {
+      if (!tilingScheduled) {
+        tilingScheduled = true;
+        requestAnimationFrame(updateHeroTiling);
+      }
+    }
+
+    window.addEventListener('scroll', scheduleHeroTiling, { passive: true });
+    window.addEventListener('resize', scheduleHeroTiling, { passive: true });
+    updateHeroTiling();
+  }
+
   // --- MOBILE-ONLY INTERACTIVE SECTION-AWARE SCROLL CHOREOGRAPHY ---
   const featuresWrap = document.getElementById('heritage-features');
   const featuresSpineFill = document.getElementById('mobile-features-spine-fill');
   const featureItems = Array.from(document.querySelectorAll('.heritage-features .feature-item'));
   const contactItems = Array.from(document.querySelectorAll('#contact .contact-item'));
   const mapContainer = document.querySelector('#contact .map-container');
-  const heroImageWrapper = document.querySelector('.hero-image-wrapper');
-  const heroSection = document.getElementById('hero');
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let scrollScheduled = false;
 
   function updateMobileChoreography() {
     scrollScheduled = false;
 
-    // Reset inline transforms on desktop viewports
     if (window.innerWidth > 768) {
-      if (heroImageWrapper) heroImageWrapper.style.transform = '';
       return;
     }
 
     const vh = window.innerHeight;
     const focalY = vh * 0.54;
 
-    // 1. Subtle Hero photo scroll-linked depth parallax
-    if (heroImageWrapper && heroSection && !prefersReducedMotion) {
-      const heroRect = heroSection.getBoundingClientRect();
-      if (heroRect.bottom > 0 && heroRect.top < vh) {
-        const heroProgress = Math.max(0, Math.min(1, -heroRect.top / Math.max(1, heroRect.height)));
-        const shiftY = (heroProgress * 18).toFixed(2);
-        const scale = (1 - heroProgress * 0.035).toFixed(4);
-        heroImageWrapper.style.transform = `translate3d(0, ${shiftY}px, 0) scale(${scale})`;
-      } else {
-        heroImageWrapper.style.transform = '';
-      }
-    }
-
-    // 2. Scroll-drawn vertical spine & card spotlight through Features 01 -> 04
+    // 1. Scroll-drawn vertical spine & card spotlight through Features 01 -> 06
     if (featuresWrap && featuresSpineFill && featureItems.length > 0) {
       const wrapRect = featuresWrap.getBoundingClientRect();
       const spineProgress = Math.max(0, Math.min(1, (focalY - wrapRect.top) / Math.max(1, wrapRect.height)));
