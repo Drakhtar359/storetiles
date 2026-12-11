@@ -1870,7 +1870,7 @@ html[dir="rtl"] .whatsapp-float {
   }
 }
 
-/* --- TILE ORIGINS MONOCHROME FLAG SLIDER --- */
+/* --- TILE ORIGINS FULL-COLOR INFINITE FLAG SLIDER --- */
 .origins {
   background-color: var(--accent-light);
   padding: 72px 0;
@@ -1893,7 +1893,7 @@ html[dir="rtl"] .whatsapp-float {
 .origins-track {
   display: flex;
   width: max-content;
-  animation: originsMarquee 26s linear infinite;
+  animation: originsMarquee 42s linear infinite;
   will-change: transform;
 }
 
@@ -1910,13 +1910,11 @@ html[dir="rtl"] .whatsapp-float {
   height: 64px;
   border-radius: 8px;
   overflow: hidden;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.14);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.16);
   background-color: #ffffff;
-  filter: grayscale(100%);
-  opacity: 0.85;
   flex-shrink: 0;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .origin-flag-item svg {
@@ -1940,8 +1938,8 @@ html[dir="rtl"] .whatsapp-float {
   }
 
   .origin-flag-item:hover {
-    opacity: 1;
     transform: translateY(-3px);
+    box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.24);
   }
 }
 
@@ -2125,7 +2123,7 @@ html[dir="rtl"] .whatsapp-float {
   }
 
   .origins-track {
-    animation-duration: 20s;
+    animation-duration: 34s;
   }
 
   .origins-set {
