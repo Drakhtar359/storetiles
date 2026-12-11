@@ -1050,6 +1050,24 @@ section {
   margin-bottom: 0;
 }
 
+.contact-item-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--border-radius-md);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .contact-item-link:hover .contact-details h4 {
+    color: var(--accent);
+  }
+
+  .contact-item-link:hover .contact-icon {
+    transform: scale(1.06);
+  }
+}
+
 .contact-icon {
   width: 50px;
   height: 50px;
