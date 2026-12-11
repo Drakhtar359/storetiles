@@ -79,11 +79,11 @@ document.addEventListener('DOMContentLoaded', () => {
       pageTitle: 'ستور تايلز ش.م.م | بلاط، أدوات صحية وخلاطات مياه فاخرة',
       'nav.home': 'الرئيسية',
       'nav.story': 'قصتنا',
-      'nav.showroom': 'المعرض',
+      'nav.showroom': 'صالة العرض',
       'hero.title': 'بلاط فاخر، <span>أدوات صحية</span> وخلاطات مياه',
       'hero.desc': 'وجهتكم الراقية لأطقم الحمامات الأنيقة، البلاط الفاخر، خلاطات المياه العصرية، ومواد لاصقة وفواصل احترافية للبلاط. مختارة بعناية للمساحات السكنية والتجارية الحديثة.',
-      'hero.cta': 'زوروا معرضنا في الزلقا',
-      'banner.title': 'معرض الزلقا',
+      'hero.cta': 'زوروا صالة العرض في الزلقا',
+      'banner.title': 'صالة عرض الزلقا',
       'banner.street': 'شارع خليل سعيد',
       'heritage.subtitle': 'منذ 1999',
       'heritage.title': 'تشطيبات فاخرة للحمامات والأرضيات',
@@ -112,10 +112,10 @@ document.addEventListener('DOMContentLoaded', () => {
       'features.f3.desc': 'حنفيات عصرية أنيقة، خلاطات، وأعمدة دوش.',
       'features.f4.title': 'مستلزمات التبليط',
       'features.f4.desc': 'لواصق بلاط احترافية، أدوات فواصل، ومواد حشو.',
-      'contact.subtitle': 'موقع المعرض',
-      'contact.title': 'زوروا معرضنا',
+      'contact.subtitle': 'موقع صالة العرض',
+      'contact.title': 'زوروا صالة العرض',
       'contact.lead': 'تفضّلوا لتلمسوا الملمس الطبيعي، وتتأملوا تفاصيل العروق، وتعاينوا البلاط المخصّص عن قرب.',
-      'contact.locationTitle': 'معرض الزلقا',
+      'contact.locationTitle': 'صالة عرض الزلقا',
       'contact.locationAddress': 'شارع خليل سعيد، الزلقا، لبنان',
       'contact.phoneTitle': 'الهاتف وواتساب',
       'contact.emailTitle': 'الاستفسارات عبر البريد الإلكتروني',
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'footer.prodAdhesives': 'مواد لاصقة وفواصل',
       'footer.linksTitle': 'روابط سريعة',
       'footer.linkStory': 'قصتنا',
-      'footer.linkMap': 'خريطة المعرض',
+      'footer.linkMap': 'خريطة صالة العرض',
       'footer.linkContact': 'تواصل معنا',
       'footer.copyright': '&copy; 1999-2026 ستور تايلز ش.م.م. جميع الحقوق محفوظة.',
       'footer.builtBy': 'تم التطوير بواسطة <a href="https://mozuk.net" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none; font-weight: 500;">Mozuk &reg;</a>'
@@ -307,10 +307,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- THREE.JS 3D MODELS ---
-  if (typeof THREE !== 'undefined') {
-    initThreeJSModels();
+  // --- THREE.JS 3D MODELS (DESKTOP ONLY) ---
+  let threeJSInitialized = false;
+
+  function maybeInitThreeJS() {
+    if (!threeJSInitialized && typeof THREE !== 'undefined' && window.innerWidth > 768) {
+      threeJSInitialized = true;
+      initThreeJSModels();
+    }
   }
+
+  maybeInitThreeJS();
+  window.addEventListener('resize', maybeInitThreeJS);
 
   function initThreeJSModels() {
     const containers = document.querySelectorAll('.scene-3d[data-product]');
