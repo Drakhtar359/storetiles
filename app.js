@@ -29,19 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'heritage.subtitle': 'Since 1999',
       'heritage.title': 'Premium Bath & Floor Finishes',
       'heritage.lead': 'Providing high-end materials for the architectural landscape of Lebanon. We source the finest sanitary sets, tiles, water mixers, and adhesives to complete your design vision.',
-      'cards.flipTip': 'Hover to Flip',
-      'cards.tiles.front': 'Premium Tiles',
-      'cards.tiles.backTitle': 'Tiles & Marble',
-      'cards.tiles.backDesc': 'Italian porcelain, Levant marble, and traditional hand-pressed cement tiles.',
-      'cards.sanitary.front': 'Sanitary Sets',
-      'cards.sanitary.backTitle': 'Sanitary Ware',
-      'cards.sanitary.backDesc': 'Luxury ceramic bathroom sets, basins, bathtubs, and vanity cabinets.',
-      'cards.mixers.front': 'Water Mixers',
-      'cards.mixers.backTitle': 'Mixers & Faucets',
-      'cards.mixers.backDesc': 'Solid brass mixers, premium shower systems, and European faucets.',
-      'cards.adhesives.front': 'Tiling Essentials',
-      'cards.adhesives.backTitle': 'Adhesives & Grout',
-      'cards.adhesives.backDesc': 'Professional high-strength tiling adhesives and water-resistant grout.',
       'heritage.heading': 'Bath & Flooring Excellence',
       'heritage.p1': 'Since 1999, Store Tiles - S.A.R.L has been a premier provider of high-end bathroom and flooring solutions in Lebanon. We curate our collections from top-tier international manufacturers to offer luxury Sanitary Sets, elegant Tiles & Marble, and state-of-the-art Water Mixers.',
       'heritage.p2': 'To support professional installations, we supply high-performance Tiles Adhesives & Grout. These technical materials are engineered for durability, water resistance, and high-strength bonding, protecting your premium surfaces for decades.',
@@ -96,19 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'heritage.subtitle': 'منذ 1999',
       'heritage.title': 'تشطيبات فاخرة للحمامات والأرضيات',
       'heritage.lead': 'نقدّم أرقى المواد للمشهد المعماري في لبنان. نختار أجود أطقم الأدوات الصحية، البلاط، خلاطات المياه، والمواد اللاصقة لإتمام رؤيتكم التصميمية.',
-      'cards.flipTip': 'اقلب البطاقة',
-      'cards.tiles.front': 'بلاط فاخر',
-      'cards.tiles.backTitle': 'بلاط ورخام',
-      'cards.tiles.backDesc': 'بورسلان إيطالي، رخام مشرقي، وبلاط إسمنتي تقليدي مضغوط يدوياً.',
-      'cards.sanitary.front': 'أطقم صحية',
-      'cards.sanitary.backTitle': 'أدوات صحية',
-      'cards.sanitary.backDesc': 'أطقم حمامات سيراميك فاخرة، مغاسل، أحواض استحمام، وخزائن حمام.',
-      'cards.mixers.front': 'خلاطات مياه',
-      'cards.mixers.backTitle': 'خلاطات وحنفيات',
-      'cards.mixers.backDesc': 'خلاطات من النحاس الصلب، أنظمة دوش فاخرة، وحنفيات أوروبية.',
-      'cards.adhesives.front': 'مستلزمات التبليط',
-      'cards.adhesives.backTitle': 'مواد لاصقة وفواصل',
-      'cards.adhesives.backDesc': 'مواد لاصقة احترافية عالية القوة ومواد فواصل مقاومة للماء.',
       'heritage.heading': 'التميّز في الحمامات والأرضيات',
       'heritage.p1': 'منذ عام 1999، تُعد شركة ستور تايلز ش.م.م من أبرز المزوّدين لحلول الحمامات والأرضيات الراقية في لبنان. ننتقي مجموعاتنا من كبرى المصانع العالمية لنقدّم أطقم أدوات صحية فاخرة، بلاطاً ورخاماً أنيقاً، وأحدث خلاطات المياه.',
       'heritage.p2': 'ولدعم التركيب الاحترافي، نوفّر مواد لاصقة وفواصل بلاط عالية الأداء. تم تصميم هذه المواد التقنية لتمنح المتانة، مقاومة الماء، وقوة الالتصاق العالية، مما يحمي أسطحكم الفاخرة لعقود.',
@@ -214,15 +188,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- MOBILE TAP-TO-FLIP FOR 3D CARDS ---
-  document.querySelectorAll('.card-3d').forEach(card => {
-    card.addEventListener('click', function() {
-      if (window.innerWidth <= 768) {
-        this.classList.toggle('active');
-      }
-    });
-  });
-
   // --- STICKY HEADER & ACTIVE SECTIONS ---
   window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
@@ -323,272 +288,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- THREE.JS 3D MODELS (DESKTOP ONLY) ---
-  let threeJSInitialized = false;
-
-  function maybeInitThreeJS() {
-    if (!threeJSInitialized && typeof THREE !== 'undefined' && window.innerWidth > 768) {
-      threeJSInitialized = true;
-      initThreeJSModels();
-    }
-  }
-
-  maybeInitThreeJS();
-  window.addEventListener('resize', maybeInitThreeJS);
-
-  function initThreeJSModels() {
-    const containers = document.querySelectorAll('.scene-3d[data-product]');
-    containers.forEach(container => {
-      const product = container.getAttribute('data-product');
-      const width = container.clientWidth || 100;
-      const height = container.clientHeight || 100;
-      
-      // Scene
-      const scene = new THREE.Scene();
-      
-      // Camera
-      const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-      camera.position.set(0, 0.8, 5.5);
-      
-      // Renderer
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      container.appendChild(renderer.domElement);
-      
-      const modelGroup = new THREE.Group();
-      
-      if (product === 'bath') {
-        // Soft defined lighting for matte ceramic and cabinet details
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
-        scene.add(ambientLight);
-        
-        const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.85);
-        dirLight1.position.set(4, 7, 4);
-        scene.add(dirLight1);
-        
-        const dirLight2 = new THREE.DirectionalLight(0x507B8C, 0.3); // Soft Aqua
-        dirLight2.position.set(-4, -2, 2);
-        scene.add(dirLight2);
-        
-        const headLight = new THREE.DirectionalLight(0xffffff, 0.25); // Subtle headlight for curvature definition
-        headLight.position.set(0, 0, 6);
-        scene.add(headLight);
-
-        // Cabinet base
-        const cabGeom = new THREE.BoxGeometry(2.1, 1.2, 1.3);
-        const cabMat = new THREE.MeshStandardMaterial({ color: 0x898989, roughness: 0.5, metalness: 0.15 });
-        const cabinet = new THREE.Mesh(cabGeom, cabMat);
-        cabinet.position.y = -0.5;
-        modelGroup.add(cabinet);
-        
-        // Countertop
-        const counterGeom = new THREE.BoxGeometry(2.2, 0.12, 1.4);
-        const counterMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25, metalness: 0.05 });
-        const counter = new THREE.Mesh(counterGeom, counterMat);
-        counter.position.y = 0.16;
-        modelGroup.add(counter);
-        
-        // Ceramic Basin (rounded bowl shape)
-        const basinGeom = new THREE.CylinderGeometry(0.65, 0.5, 0.35, 24, 1, false);
-        const basinMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.1, metalness: 0.02 });
-        const basin = new THREE.Mesh(basinGeom, basinMat);
-        basin.position.y = 0.4;
-        modelGroup.add(basin);
-        
-        // Chrome Mixer Faucet
-        const tapGeom = new THREE.CylinderGeometry(0.05, 0.05, 0.45, 12);
-        const tapMat = new THREE.MeshStandardMaterial({ color: 0xdcdcdc, metalness: 0.95, roughness: 0.1 });
-        const faucetBody = new THREE.Mesh(tapGeom, tapMat);
-        faucetBody.position.set(0, 0.75, -0.4);
-        modelGroup.add(faucetBody);
-        
-        const spoutGeom = new THREE.CylinderGeometry(0.035, 0.035, 0.35, 12);
-        const faucetSpout = new THREE.Mesh(spoutGeom, tapMat);
-        faucetSpout.rotation.x = Math.PI / 2.2;
-        faucetSpout.position.set(0, 0.9, -0.23);
-        modelGroup.add(faucetSpout);
-        
-        const handleGeom = new THREE.BoxGeometry(0.12, 0.04, 0.04);
-        const handle = new THREE.Mesh(handleGeom, tapMat);
-        handle.position.set(0, 0.96, -0.4);
-        modelGroup.add(handle);
-        
-        camera.lookAt(0, 0, 0);
-        
-      } else if (product === 'mixer') {
-        // Bright metallic lighting for chrome faucet
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
-        scene.add(ambientLight);
-        
-        const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.1);
-        dirLight1.position.set(5, 8, 5);
-        scene.add(dirLight1);
-        
-        const dirLight2 = new THREE.DirectionalLight(0x507B8C, 0.65);
-        dirLight2.position.set(-5, -2, 2);
-        scene.add(dirLight2);
-        
-        const headLight = new THREE.DirectionalLight(0xffffff, 0.65);
-        headLight.position.set(0, 0, 6);
-        scene.add(headLight);
-
-        // Continuous, high-fidelity Water Mixer Faucet using TubeGeometry
-        const chromeMat = new THREE.MeshStandardMaterial({ 
-          color: 0xe5eaec, // bright light-grey silver
-          metalness: 0.85, 
-          roughness: 0.22 
-        });
-        
-        // Define points for gooseneck faucet curve
-        const curvePoints = [];
-        curvePoints.push(new THREE.Vector3(-0.3, -1.1, 0)); // base offset
-        curvePoints.push(new THREE.Vector3(-0.3, 0.4, 0));  // straight column
-        curvePoints.push(new THREE.Vector3(-0.25, 0.9, 0)); // bend starts
-        curvePoints.push(new THREE.Vector3(0.15, 1.25, 0)); // arch top
-        curvePoints.push(new THREE.Vector3(0.65, 0.85, 0)); // spout down-arch
-        curvePoints.push(new THREE.Vector3(0.7, 0.35, 0));  // spout tip
-        
-        const curve = new THREE.CatmullRomCurve3(curvePoints);
-        const tubeGeom = new THREE.TubeGeometry(curve, 40, 0.24, 16, false);
-        const faucetNeck = new THREE.Mesh(tubeGeom, chromeMat);
-        modelGroup.add(faucetNeck);
-        
-        // Base plate collar
-        const baseGeom = new THREE.CylinderGeometry(0.5, 0.5, 0.12, 32);
-        const base = new THREE.Mesh(baseGeom, chromeMat);
-        base.position.set(-0.3, -1.1, 0);
-        modelGroup.add(base);
-        
-        // Spout tip aerator collar
-        const tipGeom = new THREE.CylinderGeometry(0.26, 0.26, 0.22, 24);
-        const tip = new THREE.Mesh(tipGeom, chromeMat);
-        tip.position.set(0.7, 0.35, 0);
-        modelGroup.add(tip);
-        
-        // Modern control lever/handle (on the column side)
-        const jointGeom = new THREE.SphereGeometry(0.18, 16, 16);
-        const joint = new THREE.Mesh(jointGeom, chromeMat);
-        joint.position.set(-0.3, 0.0, 0.24); // side mounting
-        modelGroup.add(joint);
-        
-        const leverGeom = new THREE.CylinderGeometry(0.05, 0.05, 0.65, 12);
-        const lever = new THREE.Mesh(leverGeom, chromeMat);
-        lever.position.set(-0.3, 0.3, 0.35);
-        lever.rotation.x = Math.PI / 6;
-        lever.rotation.z = -Math.PI / 12;
-        modelGroup.add(lever);
-        
-        camera.position.set(0, 0.3, 5.0);
-        camera.lookAt(0, 0.1, 0);
-        
-      } else if (product === 'adhesive') {
-        // Defined soft lighting to prevent paper sack washout
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
-        scene.add(ambientLight);
-        
-        const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.75);
-        dirLight1.position.set(3, 6, 3);
-        scene.add(dirLight1);
-        
-        const dirLight2 = new THREE.DirectionalLight(0x507B8C, 0.25);
-        dirLight2.position.set(-3, -2, 2);
-        scene.add(dirLight2);
-        
-        const headLight = new THREE.DirectionalLight(0xffffff, 0.25);
-        headLight.position.set(0, 0, 6);
-        scene.add(headLight);
-
-        // Puffy paper sack geometry with 8 subdivisions
-        const bagGeom = new THREE.BoxGeometry(1.6, 2.3, 0.7, 8, 8, 8);
-        
-        const pos = bagGeom.attributes.position;
-        for (let i = 0; i < pos.count; i++) {
-          let x = pos.getX(i);
-          let y = pos.getY(i);
-          let z = pos.getZ(i);
-          
-          // Parabolic bulge factor (1 at center y=0, 0 at top/bottom y=±1.15)
-          let dy = y / 1.15;
-          let bulge = 1.0 - dy * dy;
-          
-          // Bulge Z (thickness) and X (width) to look pillowed in the center
-          pos.setZ(i, z * (0.5 + 0.8 * bulge));
-          pos.setX(i, x * (0.95 + 0.12 * bulge));
-          
-          // Fold the extreme top/bottom edges flat
-          if (Math.abs(y) > 1.05) {
-            pos.setZ(i, z * 0.22);
-          }
-        }
-        bagGeom.computeVertexNormals();
-        
-        // Canvas texture for paper bag surface
-        const texCanvas = document.createElement('canvas');
-        texCanvas.width = 256;
-        texCanvas.height = 256;
-        const ctx = texCanvas.getContext('2d');
-        
-        // Background paper color
-        ctx.fillStyle = '#dfdfdf';
-        ctx.fillRect(0, 0, 256, 256);
-        
-        // Texture noise overlay
-        ctx.fillStyle = 'rgba(0,0,0,0.03)';
-        for (let i = 0; i < 3000; i++) {
-          let rx = Math.random() * 256;
-          let ry = Math.random() * 256;
-          ctx.fillRect(rx, ry, 1, 1);
-        }
-        
-        // Horizontal grey bands
-        ctx.fillStyle = '#898989';
-        ctx.fillRect(0, 35, 256, 12);
-        ctx.fillRect(0, 209, 256, 12);
-        
-        // Aqua circular logo
-        ctx.fillStyle = '#507B8C';
-        ctx.beginPath();
-        ctx.arc(128, 128, 48, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-        
-        // Labels
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 13px Montserrat, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('STORE TILES', 128, 115);
-        ctx.font = 'bold 11px Montserrat, sans-serif';
-        ctx.fillText('ADHESIVE', 128, 138);
-        ctx.font = '8px Montserrat, sans-serif';
-        ctx.fillStyle = '#898989';
-        ctx.fillText('CLASS C2TE - 25 KG', 128, 235);
-        
-        const texture = new THREE.CanvasTexture(texCanvas);
-        const bagMat = new THREE.MeshStandardMaterial({ map: texture, roughness: 1.0, metalness: 0.0 });
-        const bag = new THREE.Mesh(bagGeom, bagMat);
-        modelGroup.add(bag);
-        
-        camera.position.set(0, 0, 5.0);
-        camera.lookAt(0, 0, 0);
-      }
-      
-      scene.add(modelGroup);
-      
-      // Auto-rotation animation loop
-      let animId;
-      function animateModel() {
-        animId = requestAnimationFrame(animateModel);
-        modelGroup.rotation.y += 0.012;
-        renderer.render(scene, camera);
-      }
-      animateModel();
-    });
-  }
-
   // --- STORY BANNER SCROLL DISSOLVE EFFECT ---
   window.addEventListener('scroll', () => {
     const banner = document.querySelector('.story-banner-img');
@@ -625,28 +324,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (heroTilingFrame && heroTilingGrid) {
     const GRID_SIZE = 6;
-    const finishMap = {
-      m: 'tile-finish-marble',
-      a: 'tile-finish-aqua',
-      i: 'tile-finish-mist',
-      s: 'tile-finish-sand',
-      d: 'tile-finish-slate'
-    };
-    const tilePattern = [
-      'a', 'm', 's', 'm', 'i', 'm',
-      'm', 'i', 'm', 'a', 's', 'd',
-      's', 'm', 'd', 'i', 'm', 's',
-      'm', 'a', 'i', 'm', 's', 'm',
-      'i', 's', 'm', 's', 'a', 'i',
-      'm', 'd', 's', 'm', 'i', 'a'
-    ];
+    const finishes = ['finish-calacatta', 'finish-crema-marfil', 'finish-cement'];
+    const lastFinish = sessionStorage.getItem('lastHeroFinish');
+    const availableFinishes = finishes.filter(f => f !== lastFinish);
+    const chosenFinish = availableFinishes[Math.floor(Math.random() * availableFinishes.length)];
+    sessionStorage.setItem('lastHeroFinish', chosenFinish);
+    heroTilingFrame.classList.add(chosenFinish);
 
     const tileCells = [];
     for (let r = 0; r < GRID_SIZE; r++) {
       for (let c = 0; c < GRID_SIZE; c++) {
-        const idx = r * GRID_SIZE + c;
         const cell = document.createElement('div');
-        cell.className = `hero-tile-cell ${finishMap[tilePattern[idx]] || 'tile-finish-marble'}`;
+        cell.className = 'hero-tile-cell';
+        cell.style.backgroundPosition = `${c * 20}% ${r * 20}%`;
         heroTilingGrid.appendChild(cell);
         tileCells.push({
           el: cell,

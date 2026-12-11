@@ -350,8 +350,8 @@ header.scrolled {
   max-width: 450px;
   aspect-ratio: 1 / 1;
   border-radius: var(--border-radius-md);
-  padding: 10px;
-  background-color: #e4eaed;
+  padding: 8px;
+  background-color: #dfe5e8;
   box-shadow: var(--shadow-lg), inset 0 2px 10px rgba(15, 23, 42, 0.08);
   border: 4px solid var(--bg-card);
   position: relative;
@@ -359,23 +359,40 @@ header.scrolled {
   z-index: 5;
 }
 
+.hero-tiling-frame.finish-calacatta {
+  background-color: #dfe5e8;
+}
+
+.hero-tiling-frame.finish-crema-marfil {
+  background-color: #ded5c7;
+}
+
+.hero-tiling-frame.finish-cement {
+  background-color: #93918e;
+}
+
 .hero-tiling-bed {
   position: absolute;
-  inset: 10px;
+  inset: 8px;
   z-index: 1;
   background-color: #e8edf0;
   background-image:
-    linear-gradient(to right, rgba(80, 123, 140, 0.13) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(80, 123, 140, 0.13) 1px, transparent 1px),
     repeating-linear-gradient(
       -45deg,
-      rgba(15, 23, 42, 0.025) 0px,
-      rgba(15, 23, 42, 0.025) 3px,
+      rgba(15, 23, 42, 0.03) 0px,
+      rgba(15, 23, 42, 0.03) 3px,
       transparent 3px,
       transparent 7px
     );
-  background-size: calc(100% / 6) calc(100% / 6), calc(100% / 6) calc(100% / 6), 100% 100%;
-  border-radius: 4px;
+  border-radius: 3px;
+}
+
+.hero-tiling-frame.finish-crema-marfil .hero-tiling-bed {
+  background-color: #ebe4d8;
+}
+
+.hero-tiling-frame.finish-cement .hero-tiling-bed {
+  background-color: #a3a19e;
 }
 
 .hero-tiling-grid {
@@ -390,18 +407,23 @@ header.scrolled {
 }
 
 .hero-tile-cell {
-  border-radius: 3px;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
   position: relative;
   overflow: hidden;
   opacity: 0;
-  transform: scale(0.58) translateY(-10px) rotate(-4deg);
+  transform: scale(0.58) translateY(-10px) rotate(-3deg);
+  background-size: 600% 600%;
+  background-repeat: no-repeat;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
     inset 0 -1px 2px rgba(15, 23, 42, 0.14),
-    0 2px 5px rgba(15, 23, 42, 0.08);
+    0 2px 4px rgba(15, 23, 42, 0.08);
   transition:
     opacity 0.34s ease,
-    transform 0.46s cubic-bezier(0.22, 1.22, 0.36, 1);
+    transform 0.46s cubic-bezier(0.22, 1.2, 0.36, 1);
   will-change: transform, opacity;
 }
 
@@ -409,7 +431,7 @@ header.scrolled {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, transparent 52%, rgba(15, 23, 42, 0.06) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, transparent 50%, rgba(15, 23, 42, 0.05) 100%);
   pointer-events: none;
 }
 
@@ -418,30 +440,21 @@ header.scrolled {
   transform: scale(1) translateY(0) rotate(0deg);
 }
 
-/* Luxury architectural tile finishes */
-.tile-finish-marble {
-  background:
-    linear-gradient(128deg, transparent 36%, rgba(80, 123, 140, 0.14) 41%, transparent 45%),
-    linear-gradient(142deg, transparent 62%, rgba(148, 163, 184, 0.16) 66%, transparent 70%),
-    linear-gradient(145deg, #ffffff 0%, #f5f7f8 100%);
+/* Three uniform photorealistic tile finishes (one selected at random on page load) */
+.hero-tiling-frame.finish-calacatta .hero-tile-cell {
+  background-image: url('assets/finish_calacatta.jpg');
 }
 
-.tile-finish-aqua {
-  background: linear-gradient(145deg, #5d8a9c 0%, #466c7c 100%);
+.hero-tiling-frame.finish-crema-marfil .hero-tile-cell {
+  background-image: url('assets/finish_crema_marfil.jpg');
 }
 
-.tile-finish-mist {
-  background: linear-gradient(145deg, #e7f0f3 0%, #cfe0e7 100%);
+.hero-tiling-frame.finish-cement .hero-tile-cell {
+  background-image: url('assets/finish_cement.jpg');
 }
 
-.tile-finish-sand {
-  background:
-    linear-gradient(132deg, transparent 48%, rgba(168, 152, 132, 0.16) 53%, transparent 58%),
-    linear-gradient(145deg, #efeae2 0%, #dfd6c9 100%);
-}
-
-.tile-finish-slate {
-  background: linear-gradient(145deg, #273549 0%, #162032 100%);
+.hero-tiling-frame.finish-cement .hero-tile-cell::after {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 55%, rgba(15, 23, 42, 0.06) 100%);
 }
 
 /* Subtle gloss sheen sweep when tiling completes */
@@ -648,9 +661,9 @@ section {
 
 .heritage-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem;
-  align-items: center;
+  grid-template-columns: 1fr;
+  max-width: 980px;
+  margin: 0 auto;
 }
 
 .heritage-visuals {
@@ -702,9 +715,9 @@ section {
 
 .heritage-features {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-top: 2.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.25rem;
+  margin-top: 2.75rem;
 }
 
 .feature-item {
@@ -1378,6 +1391,10 @@ footer {
   .collections-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .heritage-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
@@ -1459,18 +1476,12 @@ footer {
     gap: 2.5rem;
   }
 
-  /* --- MOBILE SPECIFIC FIXES (NO HOVER, HIDE 3D ROTATING CARDS) --- */
-  .showcase-3d-grid {
-    display: none !important;
-  }
-
   /* Disable mobile hover scales and sticky states */
   .btn:hover,
   .lang-btn:hover,
   .social-link:hover,
   .whatsapp-float:hover,
   .logo:hover .logo-img,
-  .hero-image-wrapper:hover .hero-image,
   .story-banner-container:hover .story-banner-img {
     transform: none !important;
     box-shadow: none !important;
@@ -1576,202 +1587,6 @@ footer {
   .whatsapp-float svg {
     width: 26px;
     height: 26px;
-  }
-}
-
-/* --- 3D PRODUCT SHOWCASE GRID --- */
-.showcase-3d-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-  perspective: 1200px;
-}
-
-.card-3d {
-  background-color: transparent;
-  height: 200px;
-  perspective: 1200px;
-}
-
-.card-3d-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  text-align: center;
-  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-style: preserve-3d;
-}
-
-.card-3d:hover .card-3d-inner {
-  transform: rotateY(180deg);
-}
-
-.card-3d-front, .card-3d-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  border-radius: var(--border-radius-md);
-  border: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-  box-shadow: var(--shadow-sm);
-  background-color: var(--bg-card);
-}
-
-.card-3d-front {
-  color: var(--text-dark);
-}
-
-.card-3d-front h4 {
-  font-size: 1.05rem;
-  margin-top: 1rem;
-  font-family: var(--font-sans);
-  font-weight: 600;
-}
-
-.hover-tip {
-  font-size: 0.7rem;
-  color: var(--accent);
-  margin-top: 4px;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-.card-3d-back {
-  background-color: var(--accent);
-  color: var(--text-light);
-  transform: rotateY(180deg);
-  text-align: center;
-}
-
-.card-3d-back h4 {
-  font-size: 1.15rem;
-  margin-bottom: 0.5rem;
-  color: var(--text-light);
-  font-family: var(--font-sans);
-}
-
-.card-3d-back p {
-  font-size: 0.8rem;
-  line-height: 1.4;
-}
-
-/* 3D Scene Wrapper */
-.scene-3d {
-  width: 90px;
-  height: 90px;
-  perspective: 400px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* 3D Cube Container */
-.cube-3d {
-  position: relative;
-  transform-style: preserve-3d;
-  transform: rotateX(-20deg) rotateY(45deg);
-  animation: rotateCube 12s linear infinite;
-  transition: transform var(--transition-normal);
-}
-
-@keyframes rotateCube {
-  0% { transform: rotateX(-20deg) rotateY(0deg); }
-  100% { transform: rotateX(-20deg) rotateY(360deg); }
-}
-
-.cube-face {
-  position: absolute;
-  opacity: 0.9;
-  box-shadow: inset 0 0 8px rgba(0,0,0,0.08);
-}
-
-/* --- TILE 3D MODEL (Thin Flat Square) --- */
-.tile-3d-cube {
-  width: 44px;
-  height: 44px;
-}
-.tile-3d-cube .cube-face {
-  background-color: var(--accent-light);
-  border: 1.5px solid var(--accent);
-}
-.tile-3d-cube .cube-front  { width: 44px; height: 44px; transform: translateZ(3px); }
-.tile-3d-cube .cube-back   { width: 44px; height: 44px; transform: rotateY(180deg) translateZ(3px); }
-.tile-3d-cube .cube-left   { width: 6px;  height: 44px; transform: rotateY(-90deg) translateZ(3px); }
-.tile-3d-cube .cube-right  { width: 6px;  height: 44px; transform: rotateY(90deg) translateZ(41px); }
-.tile-3d-cube .cube-top    { width: 44px; height: 6px;  transform: rotateX(90deg) translateZ(3px); }
-.tile-3d-cube .cube-bottom { width: 44px; height: 6px;  transform: rotateX(-90deg) translateZ(41px); }
-
-/* --- BATHROOM SET 3D MODEL (Solid White Cuboid/Vanity) --- */
-.bath-3d-cube {
-  width: 36px;
-  height: 36px;
-}
-.bath-3d-cube .cube-face {
-  background-color: #ffffff;
-  border: 1px solid var(--border-color);
-}
-.bath-3d-cube .cube-front  { width: 36px; height: 36px; transform: translateZ(18px); }
-.bath-3d-cube .cube-back   { width: 36px; height: 36px; transform: rotateY(180deg) translateZ(18px); }
-.bath-3d-cube .cube-left   { width: 36px; height: 36px; transform: rotateY(-90deg) translateZ(18px); }
-.bath-3d-cube .cube-right  { width: 36px; height: 36px; transform: rotateY(90deg) translateZ(18px); }
-.bath-3d-cube .cube-top    { 
-  width: 36px; height: 36px; 
-  transform: rotateX(90deg) translateZ(18px); 
-  background-color: var(--accent-light); /* Sink basin */
-  border: 3px solid #ffffff;
-}
-.bath-3d-cube .cube-bottom { width: 36px; height: 36px; transform: rotateX(-90deg) translateZ(18px); }
-
-/* --- MIXER 3D MODEL (Metallic tall cylinder/T-shape) --- */
-.mixer-3d-cube {
-  width: 14px;
-  height: 42px;
-}
-.mixer-3d-cube .cube-face {
-  background: linear-gradient(to right, #cacaca, #898989);
-  border: 1px solid #ffffff;
-}
-.mixer-3d-cube .cube-front  { width: 14px; height: 42px; transform: translateZ(7px); }
-.mixer-3d-cube .cube-back   { width: 14px; height: 42px; transform: rotateY(180deg) translateZ(7px); }
-.mixer-3d-cube .cube-left   { width: 14px; height: 42px; transform: rotateY(-90deg) translateZ(7px); }
-.mixer-3d-cube .cube-right  { width: 14px; height: 42px; transform: rotateY(90deg) translateZ(7px); }
-.mixer-3d-cube .cube-top    { 
-  width: 14px; height: 14px; 
-  transform: rotateX(90deg) translateZ(7px); 
-  background-color: var(--accent); /* Aqua tap head */
-}
-.mixer-3d-cube .cube-bottom { width: 14px; height: 14px; transform: rotateX(-90deg) translateZ(35px); }
-
-/* --- ADHESIVE BAG 3D MODEL (Rectangular bag) --- */
-.adhesive-3d-cube {
-  width: 30px;
-  height: 44px;
-}
-.adhesive-3d-cube .cube-face {
-  background-color: #898989;
-  border: 1.5px dashed #cacaca;
-}
-.adhesive-3d-cube .cube-front  { 
-  width: 30px; height: 44px; 
-  transform: translateZ(12px); 
-  background: radial-gradient(circle, var(--accent) 20%, #898989 100%); /* bag print */
-}
-.adhesive-3d-cube .cube-back   { width: 30px; height: 44px; transform: rotateY(180deg) translateZ(12px); }
-.adhesive-3d-cube .cube-left   { width: 24px; height: 44px; transform: rotateY(-90deg) translateZ(15px); }
-.adhesive-3d-cube .cube-right  { width: 24px; height: 44px; transform: rotateY(90deg) translateZ(15px); }
-.adhesive-3d-cube .cube-top    { width: 30px; height: 24px; transform: rotateX(90deg) translateZ(12px); }
-.adhesive-3d-cube .cube-bottom { width: 30px; height: 24px; transform: rotateX(-90deg) translateZ(32px); }
-
-@media (max-width: 768px) {
-  .showcase-3d-grid {
-    margin-bottom: 3rem;
   }
 }
 
@@ -2071,11 +1886,11 @@ html[dir="rtl"] .whatsapp-float {
 @media (max-width: 768px) {
   .hero-tiling-frame {
     max-width: 340px;
-    padding: 8px;
+    padding: 6px;
   }
 
   .hero-tiling-bed {
-    inset: 8px;
+    inset: 6px;
   }
 
   .hero-tiling-grid {
