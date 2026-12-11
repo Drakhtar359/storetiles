@@ -254,7 +254,8 @@ header.scrolled {
   display: flex;
   align-items: center;
   position: relative;
-  padding-top: 100px;
+  padding-top: 150px;
+  padding-bottom: 80px;
   background: linear-gradient(135deg, var(--accent-light) 0%, var(--bg-light) 100%);
   overflow: hidden;
 }
@@ -1296,6 +1297,11 @@ footer {
     right: 0;
   }
   
+  .hero {
+    padding-top: 145px;
+    padding-bottom: 64px;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
     text-align: center;
