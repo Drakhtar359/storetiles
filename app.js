@@ -33,17 +33,11 @@ document.addEventListener('DOMContentLoaded', () => {
       'heritage.p1': 'Since 1999, Store Tiles - S.A.R.L has been a premier provider of high-end bathroom and flooring solutions in Lebanon. We curate our collections from top-tier international manufacturers to offer luxury Sanitary Sets, elegant Tiles & Marble, and state-of-the-art Water Mixers.',
       'heritage.p2': 'To support professional installations, we supply high-performance Tiles Adhesives & Grout. These technical materials are engineered for durability, water resistance, and high-strength bonding, protecting your premium surfaces for decades.',
       'features.f1.title': 'Sanitary Sets',
-      'features.f1.desc': 'Luxury bathroom ceramics, bathtubs, and vanity cabinets.',
       'features.f2.title': 'Premium Tiles',
-      'features.f2.desc': 'High-end porcelain, marble slabs, and cement designs.',
       'features.f3.title': 'Water Mixers',
-      'features.f3.desc': 'Elegant modern faucets, mixers, and shower columns.',
       'features.f4.title': 'Tiling Essentials',
-      'features.f4.desc': 'Professional tile adhesives, spacing tools, and grout.',
       'features.f5.title': 'Bathroom Mirrors',
-      'features.f5.desc': 'Modern illuminated, framed, and frameless architectural bathroom mirrors.',
       'features.f6.title': 'Shower Cabins & Bath Tubs',
-      'features.f6.desc': 'Tempered glass shower enclosures, walk-in cabins, and freestanding bath tubs.',
       'origins.subtitle': 'Global Sourcing',
       'origins.title': 'Curated From Around the World',
       'contact.subtitle': 'Showroom Location',
@@ -87,17 +81,11 @@ document.addEventListener('DOMContentLoaded', () => {
       'heritage.p1': 'منذ عام 1999، تُعد شركة ستور تايلز ش.م.م من أبرز المزوّدين لحلول الحمامات والأرضيات الراقية في لبنان. ننتقي مجموعاتنا من كبرى المصانع العالمية لنقدّم أطقم أدوات صحية فاخرة، بلاطاً ورخاماً أنيقاً، وأحدث خلاطات المياه.',
       'heritage.p2': 'ولدعم التركيب الاحترافي، نوفّر مواد لاصقة وفواصل بلاط عالية الأداء. تم تصميم هذه المواد التقنية لتمنح المتانة، مقاومة الماء، وقوة الالتصاق العالية، مما يحمي أسطحكم الفاخرة لعقود.',
       'features.f1.title': 'أطقم صحية',
-      'features.f1.desc': 'سيراميك حمامات فاخر، أحواض استحمام، وخزائن مغاسل.',
       'features.f2.title': 'بلاط فاخر',
-      'features.f2.desc': 'بورسلان راقٍ، ألواح رخام، وتصاميم بلاط إسمنتي.',
       'features.f3.title': 'خلاطات مياه',
-      'features.f3.desc': 'حنفيات عصرية أنيقة، خلاطات، وأعمدة دوش.',
       'features.f4.title': 'مستلزمات التبليط',
-      'features.f4.desc': 'لواصق بلاط احترافية، أدوات فواصل، ومواد حشو.',
       'features.f5.title': 'مرايا الحمامات',
-      'features.f5.desc': 'مرايا حمامات عصرية مضاءة، مؤطّرة وبدون إطار بتصاميم أنيقة.',
       'features.f6.title': 'كبائن الدوش وأحواض الاستحمام',
-      'features.f6.desc': 'كبائن دوش من الزجاج المقسّى، غرف استحمام عصرية، وأحواض استحمام فاخرة.',
       'origins.subtitle': 'مصادرنا العالمية',
       'origins.title': 'مختارة بعناية من حول العالم',
       'contact.subtitle': 'موقع صالة العرض',
@@ -316,89 +304,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
-
-  // --- HERO SCROLL-DRIVEN CORNER-TO-CORNER TILING SQUARE ---
-  const heroTilingFrame = document.getElementById('hero-tiling-frame');
-  const heroTilingGrid = document.getElementById('hero-tiling-grid');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (heroTilingFrame && heroTilingGrid) {
-    const GRID_SIZE = 6;
-    const finishes = ['finish-calacatta', 'finish-crema-marfil', 'finish-cement'];
-    const lastFinish = sessionStorage.getItem('lastHeroFinish');
-    const availableFinishes = finishes.filter(f => f !== lastFinish);
-    const chosenFinish = availableFinishes[Math.floor(Math.random() * availableFinishes.length)];
-    sessionStorage.setItem('lastHeroFinish', chosenFinish);
-    heroTilingFrame.classList.add(chosenFinish);
-
-    const tileCells = [];
-    for (let r = 0; r < GRID_SIZE; r++) {
-      for (let c = 0; c < GRID_SIZE; c++) {
-        const cell = document.createElement('div');
-        cell.className = 'hero-tile-cell';
-        cell.style.backgroundPosition = `${c * 20}% ${r * 20}%`;
-        heroTilingGrid.appendChild(cell);
-        tileCells.push({
-          el: cell,
-          diag: r + c,
-          col: c
-        });
-      }
-    }
-
-    // Order strictly from starting corner (0,0) diagonally toward opposite corner (5,5)
-    const orderedTiles = tileCells
-      .slice()
-      .sort((a, b) => (a.diag - b.diag) || (a.col - b.col));
-
-    const INITIAL_CORNER_TILES = 3; // Top-left starter corner already laid at scroll 0
-    let tilingScheduled = false;
-
-    function updateHeroTiling() {
-      tilingScheduled = false;
-
-      if (prefersReducedMotion) {
-        orderedTiles.forEach(t => t.el.classList.add('is-laid'));
-        return;
-      }
-
-      const vh = window.innerHeight;
-      let progress = 0;
-
-      if (window.innerWidth > 768) {
-        // Desktop: fill smoothly over the first ~42% viewport scroll while hero is in clear view
-        const maxScroll = Math.max(220, Math.min(360, vh * 0.42));
-        progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-      } else {
-        // Mobile: fill corner-to-corner as the square rises into focus on screen
-        const frameDocTop = heroTilingFrame.getBoundingClientRect().top + window.scrollY;
-        const startY = Math.max(0, frameDocTop - vh * 0.78);
-        const endY = Math.max(startY + 200, frameDocTop - 135);
-        progress = Math.max(0, Math.min(1, (window.scrollY - startY) / (endY - startY)));
-      }
-
-      const laidCount = Math.round(
-        INITIAL_CORNER_TILES + progress * (orderedTiles.length - INITIAL_CORNER_TILES)
-      );
-
-      for (let i = 0; i < orderedTiles.length; i++) {
-        orderedTiles[i].el.classList.toggle('is-laid', i < laidCount);
-      }
-
-      heroTilingFrame.classList.toggle('is-complete', laidCount >= orderedTiles.length);
-    }
-
-    function scheduleHeroTiling() {
-      if (!tilingScheduled) {
-        tilingScheduled = true;
-        requestAnimationFrame(updateHeroTiling);
-      }
-    }
-
-    window.addEventListener('scroll', scheduleHeroTiling, { passive: true });
-    window.addEventListener('resize', scheduleHeroTiling, { passive: true });
-    updateHeroTiling();
-  }
 
   // --- MOBILE-ONLY INTERACTIVE SECTION-AWARE SCROLL CHOREOGRAPHY ---
   const featuresWrap = document.getElementById('heritage-features');
