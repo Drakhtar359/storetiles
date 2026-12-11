@@ -1,8 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   // --- SELECTORS ---
-  const body = document.body;
   const header = document.querySelector('header');
-  const themeToggle = document.getElementById('theme-toggle');
+  const langButtons = document.querySelectorAll('.lang-btn');
   const menuToggle = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
   const navItems = document.querySelectorAll('.nav-item');
@@ -15,34 +14,170 @@ document.addEventListener('DOMContentLoaded', () => {
   // Contact Form
   const contactForm = document.getElementById('contact-form');
 
-  // --- THEME SWITCHER (DARK MODE) ---
-  const savedTheme = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  
-  if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-    body.classList.add('dark-mode');
-    updateThemeToggleIcon(true);
-  } else {
-    body.classList.remove('dark-mode');
-    updateThemeToggleIcon(false);
-  }
-
-  themeToggle.addEventListener('click', () => {
-    const isDark = body.classList.toggle('dark-mode');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    updateThemeToggleIcon(isDark);
-  });
-
-  function updateThemeToggleIcon(isDark) {
-    const path = themeToggle.querySelector('path');
-    if (isDark) {
-      // Sun Icon path
-      path.setAttribute('d', 'M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-12.37c-.39-.39-1.02-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41zm-12.37 12.37c-.39-.39-1.02-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41z');
-    } else {
-      // Moon Icon path
-      path.setAttribute('d', 'M12.3 22h-.1c-5.5 0-10-4.5-10-10C2.2 6.8 6.4 2.4 11.8 2c.4 0 .8.2 1 .5.2.3.2.7.1 1.1-.9 2.6-.2 5.5 1.7 7.4s4.8 2.6 7.4 1.7c.4-.1.8 0 1.1.3.3.3.5.7.5 1-.4 5.4-4.8 9.6-10.2 9.6-.1 0-.1 0-.1 0z');
+  // --- LANGUAGE SWITCHER (EN / AR) ---
+  const translations = {
+    en: {
+      pageTitle: 'Store Tiles - S.A.R.L | Premium Tiles, Sanitary & Water Mixers',
+      'nav.home': 'Home',
+      'nav.story': 'Our Story',
+      'nav.showroom': 'Showroom',
+      'hero.title': 'Premium Tiles, <span>Sanitary</span> &amp; Water Mixers',
+      'hero.desc': 'Your luxury destination for elegant Sanitary Sets, high-end Tiles, modern Water Mixers, and professional-grade Tiles Adhesives & Grout. Curated for modern residential and commercial spaces.',
+      'hero.cta': 'Visit Zalka Showroom',
+      'banner.title': 'Zalka Showroom',
+      'banner.street': 'Khalil Said Street',
+      'heritage.subtitle': 'Since 1999',
+      'heritage.title': 'Premium Bath & Floor Finishes',
+      'heritage.lead': 'Providing high-end materials for the architectural landscape of Lebanon. We source the finest sanitary sets, tiles, water mixers, and adhesives to complete your design vision.',
+      'cards.flipTip': 'Hover to Flip',
+      'cards.tiles.front': 'Premium Tiles',
+      'cards.tiles.backTitle': 'Tiles & Marble',
+      'cards.tiles.backDesc': 'Italian porcelain, Levant marble, and traditional hand-pressed cement tiles.',
+      'cards.sanitary.front': 'Sanitary Sets',
+      'cards.sanitary.backTitle': 'Sanitary Ware',
+      'cards.sanitary.backDesc': 'Luxury ceramic bathroom sets, basins, bathtubs, and vanity cabinets.',
+      'cards.mixers.front': 'Water Mixers',
+      'cards.mixers.backTitle': 'Mixers & Faucets',
+      'cards.mixers.backDesc': 'Solid brass mixers, premium shower systems, and European faucets.',
+      'cards.adhesives.front': 'Tiling Essentials',
+      'cards.adhesives.backTitle': 'Adhesives & Grout',
+      'cards.adhesives.backDesc': 'Professional high-strength tiling adhesives and water-resistant grout.',
+      'heritage.heading': 'Bath & Flooring Excellence',
+      'heritage.p1': 'Since 1999, Store Tiles - S.A.R.L has been a premier provider of high-end bathroom and flooring solutions in Lebanon. We curate our collections from top-tier international manufacturers to offer luxury Sanitary Sets, elegant Tiles & Marble, and state-of-the-art Water Mixers.',
+      'heritage.p2': 'To support professional installations, we supply high-performance Tiles Adhesives & Grout. These technical materials are engineered for durability, water resistance, and high-strength bonding, protecting your premium surfaces for decades.',
+      'features.f1.title': 'Sanitary Sets',
+      'features.f1.desc': 'Luxury bathroom ceramics, bathtubs, and vanity cabinets.',
+      'features.f2.title': 'Premium Tiles',
+      'features.f2.desc': 'High-end porcelain, marble slabs, and cement designs.',
+      'features.f3.title': 'Water Mixers',
+      'features.f3.desc': 'Elegant modern faucets, mixers, and shower columns.',
+      'features.f4.title': 'Tiling Essentials',
+      'features.f4.desc': 'Professional tile adhesives, spacing tools, and grout.',
+      'contact.subtitle': 'Showroom Location',
+      'contact.title': 'Visit Our Showroom',
+      'contact.lead': 'Come feel the organic textures, examine the veining, and inspect custom tiles in person.',
+      'contact.locationTitle': 'Zalka Showroom',
+      'contact.locationAddress': 'Khalil Said Street, Zalka, Lebanon',
+      'contact.phoneTitle': 'Phone & WhatsApp',
+      'contact.emailTitle': 'Email Inquiries',
+      'contact.hoursTitle': 'Opening Hours',
+      'contact.hoursValue': 'Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 1:30 PM (Sunday Closed)',
+      'footer.slogan': 'Any where, Any time, Any Jehez',
+      'footer.productsTitle': 'Products',
+      'footer.prodTiles': 'Tiles & Marble',
+      'footer.prodSanitary': 'Sanitary Sets',
+      'footer.prodMixers': 'Water Mixers',
+      'footer.prodAdhesives': 'Adhesives & Grout',
+      'footer.linksTitle': 'Links',
+      'footer.linkStory': 'Artisan Story',
+      'footer.linkMap': 'Showroom Map',
+      'footer.linkContact': 'Contact Us',
+      'footer.copyright': '&copy; 1999-2026 Store Tiles - S.A.R.L. All rights reserved.',
+      'footer.builtBy': 'Built by <a href="https://mozuk.net" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none; font-weight: 500;">Mozuk &reg;</a>'
+    },
+    ar: {
+      pageTitle: 'ستور تايلز ش.م.م | بلاط، أدوات صحية وخلاطات مياه فاخرة',
+      'nav.home': 'الرئيسية',
+      'nav.story': 'قصتنا',
+      'nav.showroom': 'المعرض',
+      'hero.title': 'بلاط فاخر، <span>أدوات صحية</span> وخلاطات مياه',
+      'hero.desc': 'وجهتكم الراقية لأطقم الحمامات الأنيقة، البلاط الفاخر، خلاطات المياه العصرية، ومواد لاصقة وفواصل احترافية للبلاط. مختارة بعناية للمساحات السكنية والتجارية الحديثة.',
+      'hero.cta': 'زوروا معرضنا في الزلقا',
+      'banner.title': 'معرض الزلقا',
+      'banner.street': 'شارع خليل سعيد',
+      'heritage.subtitle': 'منذ 1999',
+      'heritage.title': 'تشطيبات فاخرة للحمامات والأرضيات',
+      'heritage.lead': 'نقدّم أرقى المواد للمشهد المعماري في لبنان. نختار أجود أطقم الأدوات الصحية، البلاط، خلاطات المياه، والمواد اللاصقة لإتمام رؤيتكم التصميمية.',
+      'cards.flipTip': 'اقلب البطاقة',
+      'cards.tiles.front': 'بلاط فاخر',
+      'cards.tiles.backTitle': 'بلاط ورخام',
+      'cards.tiles.backDesc': 'بورسلان إيطالي، رخام مشرقي، وبلاط إسمنتي تقليدي مضغوط يدوياً.',
+      'cards.sanitary.front': 'أطقم صحية',
+      'cards.sanitary.backTitle': 'أدوات صحية',
+      'cards.sanitary.backDesc': 'أطقم حمامات سيراميك فاخرة، مغاسل، أحواض استحمام، وخزائن حمام.',
+      'cards.mixers.front': 'خلاطات مياه',
+      'cards.mixers.backTitle': 'خلاطات وحنفيات',
+      'cards.mixers.backDesc': 'خلاطات من النحاس الصلب، أنظمة دوش فاخرة، وحنفيات أوروبية.',
+      'cards.adhesives.front': 'مستلزمات التبليط',
+      'cards.adhesives.backTitle': 'مواد لاصقة وفواصل',
+      'cards.adhesives.backDesc': 'مواد لاصقة احترافية عالية القوة ومواد فواصل مقاومة للماء.',
+      'heritage.heading': 'التميّز في الحمامات والأرضيات',
+      'heritage.p1': 'منذ عام 1999، تُعد شركة ستور تايلز ش.م.م من أبرز المزوّدين لحلول الحمامات والأرضيات الراقية في لبنان. ننتقي مجموعاتنا من كبرى المصانع العالمية لنقدّم أطقم أدوات صحية فاخرة، بلاطاً ورخاماً أنيقاً، وأحدث خلاطات المياه.',
+      'heritage.p2': 'ولدعم التركيب الاحترافي، نوفّر مواد لاصقة وفواصل بلاط عالية الأداء. تم تصميم هذه المواد التقنية لتمنح المتانة، مقاومة الماء، وقوة الالتصاق العالية، مما يحمي أسطحكم الفاخرة لعقود.',
+      'features.f1.title': 'أطقم صحية',
+      'features.f1.desc': 'سيراميك حمامات فاخر، أحواض استحمام، وخزائن مغاسل.',
+      'features.f2.title': 'بلاط فاخر',
+      'features.f2.desc': 'بورسلان راقٍ، ألواح رخام، وتصاميم بلاط إسمنتي.',
+      'features.f3.title': 'خلاطات مياه',
+      'features.f3.desc': 'حنفيات عصرية أنيقة، خلاطات، وأعمدة دوش.',
+      'features.f4.title': 'مستلزمات التبليط',
+      'features.f4.desc': 'لواصق بلاط احترافية، أدوات فواصل، ومواد حشو.',
+      'contact.subtitle': 'موقع المعرض',
+      'contact.title': 'زوروا معرضنا',
+      'contact.lead': 'تفضّلوا لتلمسوا الملمس الطبيعي، وتتأملوا تفاصيل العروق، وتعاينوا البلاط المخصّص عن قرب.',
+      'contact.locationTitle': 'معرض الزلقا',
+      'contact.locationAddress': 'شارع خليل سعيد، الزلقا، لبنان',
+      'contact.phoneTitle': 'الهاتف وواتساب',
+      'contact.emailTitle': 'الاستفسارات عبر البريد الإلكتروني',
+      'contact.hoursTitle': 'أوقات الدوام',
+      'contact.hoursValue': 'الإثنين - الجمعة: 9:00 صباحاً - 6:00 مساءً<br>السبت: 9:00 صباحاً - 1:30 ظهراً (الأحد مغلق)',
+      'footer.slogan': 'أينما كان، متى كان، أي جهاز',
+      'footer.productsTitle': 'المنتجات',
+      'footer.prodTiles': 'بلاط ورخام',
+      'footer.prodSanitary': 'أطقم صحية',
+      'footer.prodMixers': 'خلاطات مياه',
+      'footer.prodAdhesives': 'مواد لاصقة وفواصل',
+      'footer.linksTitle': 'روابط سريعة',
+      'footer.linkStory': 'قصتنا',
+      'footer.linkMap': 'خريطة المعرض',
+      'footer.linkContact': 'تواصل معنا',
+      'footer.copyright': '&copy; 1999-2026 ستور تايلز ش.م.م. جميع الحقوق محفوظة.',
+      'footer.builtBy': 'تم التطوير بواسطة <a href="https://mozuk.net" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none; font-weight: 500;">Mozuk &reg;</a>'
     }
+  };
+
+  function applyLanguage(lang) {
+    const dict = translations[lang] || translations.en;
+    const isArabic = lang === 'ar';
+
+    document.documentElement.lang = isArabic ? 'ar' : 'en';
+    document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+    document.title = dict.pageTitle;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) {
+        el.innerHTML = dict[key];
+      }
+    });
+
+    langButtons.forEach(btn => {
+      const active = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    localStorage.setItem('lang', lang);
   }
+
+  const savedLang = localStorage.getItem('lang') === 'ar' ? 'ar' : 'en';
+  applyLanguage(savedLang);
+
+  langButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetLang = btn.getAttribute('data-lang');
+      if (targetLang) {
+        applyLanguage(targetLang);
+      }
+    });
+  });
 
   // --- MOBILE MENU TOGGLE ---
   menuToggle.addEventListener('click', () => {

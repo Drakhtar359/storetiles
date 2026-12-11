@@ -31,19 +31,18 @@
       
       <nav>
         <ul class="nav-links" id="navigation-menu">
-          <li class="nav-item active"><a href="#hero">Home</a></li>
-          <li class="nav-item"><a href="#heritage">Our Story</a></li>
-          <li class="nav-item"><a href="#contact">Showroom</a></li>
+          <li class="nav-item active"><a href="#hero" data-i18n="nav.home">Home</a></li>
+          <li class="nav-item"><a href="#heritage" data-i18n="nav.story">Our Story</a></li>
+          <li class="nav-item"><a href="#contact" data-i18n="nav.showroom">Showroom</a></li>
         </ul>
       </nav>
       
       <div class="nav-actions">
-        <!-- Dark Mode Toggle Button -->
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-          <svg viewBox="0 0 24 24" width="24" height="24">
-            <path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10C2.2 6.8 6.4 2.4 11.8 2c.4 0 .8.2 1 .5.2.3.2.7.1 1.1-.9 2.6-.2 5.5 1.7 7.4s4.8 2.6 7.4 1.7c.4-.1.8 0 1.1.3.3.3.5.7.5 1-.4 5.4-4.8 9.6-10.2 9.6-.1 0-.1 0-.1 0z"/>
-          </svg>
-        </button>
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">عربي</button>
+        </div>
         
         <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
           <span></span>
@@ -60,17 +59,14 @@
     <div class="hero-shape shape-2"></div>
     <div class="container hero-grid">
       <div class="hero-content">
-        <div class="hero-badge">
-          <span>★</span> Premium Bath &amp; Flooring Solutions
-        </div>
-        <h1 class="hero-title">
+        <h1 class="hero-title" data-i18n-html="hero.title">
           Premium Tiles, <span>Sanitary</span> &amp; Water Mixers
         </h1>
-        <p class="hero-desc">
+        <p class="hero-desc" data-i18n="hero.desc">
           Your luxury destination for elegant Sanitary Sets, high-end Tiles, modern Water Mixers, and professional-grade Tiles Adhesives &amp; Grout. Curated for modern residential and commercial spaces.
         </p>
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary" id="btn-hero-contact">Visit Zalka Showroom</a>
+          <a href="#contact" class="btn btn-primary" id="btn-hero-contact" data-i18n="hero.cta">Visit Zalka Showroom</a>
         </div>
       </div>
       
@@ -90,17 +86,17 @@
       <div class="story-floating-card">
         <div class="floating-icon">❖</div>
         <div class="floating-info">
-          <h4>Zalka Showroom</h4>
-          <p>Khalil Said Street</p>
+          <h4 data-i18n="banner.title">Zalka Showroom</h4>
+          <p data-i18n="banner.street">Khalil Said Street</p>
         </div>
       </div>
     </div>
     
     <div class="container">
       <div class="section-header">
-        <span class="section-subtitle">Since 1999</span>
-        <h2 class="section-title">Premium Bath &amp; Floor Finishes</h2>
-        <p>Providing high-end materials for the architectural landscape of Lebanon. We source the finest sanitary sets, tiles, water mixers, and adhesives to complete your design vision.</p>
+        <span class="section-subtitle" data-i18n="heritage.subtitle">Since 1999</span>
+        <h2 class="section-title" data-i18n="heritage.title">Premium Bath &amp; Floor Finishes</h2>
+        <p data-i18n="heritage.lead">Providing high-end materials for the architectural landscape of Lebanon. We source the finest sanitary sets, tiles, water mixers, and adhesives to complete your design vision.</p>
       </div>
       
       <div class="heritage-grid">
@@ -120,12 +116,12 @@
                     <div class="cube-face cube-bottom"></div>
                   </div>
                 </div>
-                <h4>Premium Tiles</h4>
-                <p class="hover-tip">Hover to Flip</p>
+                <h4 data-i18n="cards.tiles.front">Premium Tiles</h4>
+                <p class="hover-tip" data-i18n="cards.flipTip">Hover to Flip</p>
               </div>
               <div class="card-3d-back">
-                <h4>Tiles &amp; Marble</h4>
-                <p>Italian porcelain, Levant marble, and traditional hand-pressed cement tiles.</p>
+                <h4 data-i18n="cards.tiles.backTitle">Tiles &amp; Marble</h4>
+                <p data-i18n="cards.tiles.backDesc">Italian porcelain, Levant marble, and traditional hand-pressed cement tiles.</p>
               </div>
             </div>
           </div>
@@ -135,12 +131,12 @@
             <div class="card-3d-inner">
               <div class="card-3d-front">
                 <div class="scene-3d" data-product="bath"></div>
-                <h4>Sanitary Sets</h4>
-                <p class="hover-tip">Hover to Flip</p>
+                <h4 data-i18n="cards.sanitary.front">Sanitary Sets</h4>
+                <p class="hover-tip" data-i18n="cards.flipTip">Hover to Flip</p>
               </div>
               <div class="card-3d-back">
-                <h4>Sanitary Ware</h4>
-                <p>Luxury ceramic bathroom sets, basins, bathtubs, and vanity cabinets.</p>
+                <h4 data-i18n="cards.sanitary.backTitle">Sanitary Ware</h4>
+                <p data-i18n="cards.sanitary.backDesc">Luxury ceramic bathroom sets, basins, bathtubs, and vanity cabinets.</p>
               </div>
             </div>
           </div>
@@ -150,12 +146,12 @@
             <div class="card-3d-inner">
               <div class="card-3d-front">
                 <div class="scene-3d" data-product="mixer"></div>
-                <h4>Water Mixers</h4>
-                <p class="hover-tip">Hover to Flip</p>
+                <h4 data-i18n="cards.mixers.front">Water Mixers</h4>
+                <p class="hover-tip" data-i18n="cards.flipTip">Hover to Flip</p>
               </div>
               <div class="card-3d-back">
-                <h4>Mixers &amp; Faucets</h4>
-                <p>Solid brass mixers, premium shower systems, and European faucets.</p>
+                <h4 data-i18n="cards.mixers.backTitle">Mixers &amp; Faucets</h4>
+                <p data-i18n="cards.mixers.backDesc">Solid brass mixers, premium shower systems, and European faucets.</p>
               </div>
             </div>
           </div>
@@ -165,23 +161,23 @@
             <div class="card-3d-inner">
               <div class="card-3d-front">
                 <div class="scene-3d" data-product="adhesive"></div>
-                <h4>Tiling Essentials</h4>
-                <p class="hover-tip">Hover to Flip</p>
+                <h4 data-i18n="cards.adhesives.front">Tiling Essentials</h4>
+                <p class="hover-tip" data-i18n="cards.flipTip">Hover to Flip</p>
               </div>
               <div class="card-3d-back">
-                <h4>Adhesives &amp; Grout</h4>
-                <p>Professional high-strength tiling adhesives and water-resistant grout.</p>
+                <h4 data-i18n="cards.adhesives.backTitle">Adhesives &amp; Grout</h4>
+                <p data-i18n="cards.adhesives.backDesc">Professional high-strength tiling adhesives and water-resistant grout.</p>
               </div>
             </div>
           </div>
         </div>
         
         <div class="heritage-text">
-          <h3>Bath &amp; Flooring Excellence</h3>
-          <p>
+          <h3 data-i18n="heritage.heading">Bath &amp; Flooring Excellence</h3>
+          <p data-i18n="heritage.p1">
             Since 1999, Store Tiles - S.A.R.L has been a premier provider of high-end bathroom and flooring solutions in Lebanon. We curate our collections from top-tier international manufacturers to offer luxury Sanitary Sets, elegant Tiles &amp; Marble, and state-of-the-art Water Mixers.
           </p>
-          <p>
+          <p data-i18n="heritage.p2">
             To support professional installations, we supply high-performance Tiles Adhesives &amp; Grout. These technical materials are engineered for durability, water resistance, and high-strength bonding, protecting your premium surfaces for decades.
           </p>
           
@@ -189,29 +185,29 @@
             <div class="feature-item">
               <div class="feature-number">01</div>
               <div class="feature-info">
-                <h4>Sanitary Sets</h4>
-                <p>Luxury bathroom ceramics, bathtubs, and vanity cabinets.</p>
+                <h4 data-i18n="features.f1.title">Sanitary Sets</h4>
+                <p data-i18n="features.f1.desc">Luxury bathroom ceramics, bathtubs, and vanity cabinets.</p>
               </div>
             </div>
             <div class="feature-item">
               <div class="feature-number">02</div>
               <div class="feature-info">
-                <h4>Premium Tiles</h4>
-                <p>High-end porcelain, marble slabs, and cement designs.</p>
+                <h4 data-i18n="features.f2.title">Premium Tiles</h4>
+                <p data-i18n="features.f2.desc">High-end porcelain, marble slabs, and cement designs.</p>
               </div>
             </div>
             <div class="feature-item">
               <div class="feature-number">03</div>
               <div class="feature-info">
-                <h4>Water Mixers</h4>
-                <p>Elegant modern faucets, mixers, and shower columns.</p>
+                <h4 data-i18n="features.f3.title">Water Mixers</h4>
+                <p data-i18n="features.f3.desc">Elegant modern faucets, mixers, and shower columns.</p>
               </div>
             </div>
             <div class="feature-item">
               <div class="feature-number">04</div>
               <div class="feature-info">
-                <h4>Tiling Essentials</h4>
-                <p>Professional tile adhesives, spacing tools, and grout.</p>
+                <h4 data-i18n="features.f4.title">Tiling Essentials</h4>
+                <p data-i18n="features.f4.desc">Professional tile adhesives, spacing tools, and grout.</p>
               </div>
             </div>
           </div>
@@ -219,29 +215,14 @@
       </div>
     </div>
   </section>
-  
-  <!-- INSTAGRAM FEED SECTION -->
-  <section class="instagram-feed" id="instagram-feed">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-subtitle">@store.tiles</span>
-        <h2 class="section-title">On Instagram</h2>
-        <p>Explore our latest project inspirations, newly arrived collections, and design ideas from our showroom.</p>
-      </div>
-      
-      <div class="instagram-slider-container">
-        <div class="sk-instagram-feed" data-embed-id="25701352"></div>
-        <script src="https://widgets.sociablekit.com/instagram-feed/widget.js" defer></script>
-      </div>
-    </div>
-  </section>
+
   <!-- CONTACT & SHOWROOM SECTION -->
   <section class="contact" id="contact">
     <div class="container">
       <div class="section-header">
-        <span class="section-subtitle">Showroom Location</span>
-        <h2 class="section-title">Visit Our Showroom</h2>
-        <p>Come feel the organic textures, examine the veining, and inspect custom tiles in person.</p>
+        <span class="section-subtitle" data-i18n="contact.subtitle">Showroom Location</span>
+        <h2 class="section-title" data-i18n="contact.title">Visit Our Showroom</h2>
+        <p data-i18n="contact.lead">Come feel the organic textures, examine the veining, and inspect custom tiles in person.</p>
       </div>
       
       <div class="contact-grid">
@@ -250,32 +231,32 @@
           <div class="contact-item">
             <div class="contact-icon">📍</div>
             <div class="contact-details">
-              <h4>Zalka Showroom</h4>
-              <p>Khalil Said Street, Zalka, Lebanon</p>
+              <h4 data-i18n="contact.locationTitle">Zalka Showroom</h4>
+              <p data-i18n="contact.locationAddress">Khalil Said Street, Zalka, Lebanon</p>
             </div>
           </div>
           
           <div class="contact-item">
             <div class="contact-icon">📞</div>
             <div class="contact-details">
-              <h4>Phone &amp; WhatsApp</h4>
-              <p>+961 3 852588</p>
+              <h4 data-i18n="contact.phoneTitle">Phone &amp; WhatsApp</h4>
+              <p><span dir="ltr">+961 3 852588</span></p>
             </div>
           </div>
           
           <div class="contact-item">
             <div class="contact-icon">✉️</div>
             <div class="contact-details">
-              <h4>Email Inquiries</h4>
-              <p>info@storetiles.com</p>
+              <h4 data-i18n="contact.emailTitle">Email Inquiries</h4>
+              <p><span dir="ltr">info@storetiles.com</span></p>
             </div>
           </div>
           
           <div class="contact-item">
             <div class="contact-icon">🕒</div>
             <div class="contact-details">
-              <h4>Opening Hours</h4>
-              <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 1:30 PM (Sunday Closed)</p>
+              <h4 data-i18n="contact.hoursTitle">Opening Hours</h4>
+              <p data-i18n-html="contact.hoursValue">Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 1:30 PM (Sunday Closed)</p>
             </div>
           </div>
         </div>
@@ -307,32 +288,32 @@
             <img src="assets/logo.png" alt="Store Tiles - S.A.R.L Logo" class="logo-img">
             <div class="logo-text" style="color: var(--text-light);">STORE TILES <span>S.A.R.L</span></div>
           </div>
-          <p>Any where, Any time, Any Jehez</p>
+          <p data-i18n="footer.slogan">Any where, Any time, Any Jehez</p>
         </div>
         
         <div class="footer-links">
-          <h4>Products</h4>
+          <h4 data-i18n="footer.productsTitle">Products</h4>
           <ul>
-            <li><a href="#heritage">Tiles &amp; Marble</a></li>
-            <li><a href="#heritage">Sanitary Sets</a></li>
-            <li><a href="#heritage">Water Mixers</a></li>
-            <li><a href="#heritage">Adhesives &amp; Grout</a></li>
+            <li><a href="#heritage" data-i18n="footer.prodTiles">Tiles &amp; Marble</a></li>
+            <li><a href="#heritage" data-i18n="footer.prodSanitary">Sanitary Sets</a></li>
+            <li><a href="#heritage" data-i18n="footer.prodMixers">Water Mixers</a></li>
+            <li><a href="#heritage" data-i18n="footer.prodAdhesives">Adhesives &amp; Grout</a></li>
           </ul>
         </div>
         
         <div class="footer-links">
-          <h4>Links</h4>
+          <h4 data-i18n="footer.linksTitle">Links</h4>
           <ul>
-            <li><a href="#heritage">Artisan Story</a></li>
-            <li><a href="#contact">Showroom Map</a></li>
-            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#heritage" data-i18n="footer.linkStory">Artisan Story</a></li>
+            <li><a href="#contact" data-i18n="footer.linkMap">Showroom Map</a></li>
+            <li><a href="#contact" data-i18n="footer.linkContact">Contact Us</a></li>
           </ul>
         </div>
       </div>
       
       <div class="footer-bottom">
-        <div>&copy; 1999-2026 Store Tiles - S.A.R.L. All rights reserved.</div>
-        <div>Built by <a href="https://mozuk.net" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none; font-weight: 500;">Mozuk &reg;</a></div>
+        <div data-i18n-html="footer.copyright">&copy; 1999-2026 Store Tiles - S.A.R.L. All rights reserved.</div>
+        <div data-i18n-html="footer.builtBy">Built by <a href="https://mozuk.net" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none; font-weight: 500;">Mozuk &reg;</a></div>
       </div>
     </div>
   </footer>
