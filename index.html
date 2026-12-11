@@ -181,29 +181,32 @@
             To support professional installations, we supply high-performance Tiles Adhesives &amp; Grout. These technical materials are engineered for durability, water resistance, and high-strength bonding, protecting your premium surfaces for decades.
           </p>
           
-          <div class="heritage-features">
-            <div class="feature-item">
+          <div class="heritage-features" id="heritage-features">
+            <div class="mobile-features-spine" aria-hidden="true">
+              <div class="mobile-features-spine-fill" id="mobile-features-spine-fill"></div>
+            </div>
+            <div class="feature-item" data-stage="f1">
               <div class="feature-number">01</div>
               <div class="feature-info">
                 <h4 data-i18n="features.f1.title">Sanitary Sets</h4>
                 <p data-i18n="features.f1.desc">Luxury bathroom ceramics, bathtubs, and vanity cabinets.</p>
               </div>
             </div>
-            <div class="feature-item">
+            <div class="feature-item" data-stage="f2">
               <div class="feature-number">02</div>
               <div class="feature-info">
                 <h4 data-i18n="features.f2.title">Premium Tiles</h4>
                 <p data-i18n="features.f2.desc">High-end porcelain, marble slabs, and cement designs.</p>
               </div>
             </div>
-            <div class="feature-item">
+            <div class="feature-item" data-stage="f3">
               <div class="feature-number">03</div>
               <div class="feature-info">
                 <h4 data-i18n="features.f3.title">Water Mixers</h4>
                 <p data-i18n="features.f3.desc">Elegant modern faucets, mixers, and shower columns.</p>
               </div>
             </div>
-            <div class="feature-item">
+            <div class="feature-item" data-stage="f4">
               <div class="feature-number">04</div>
               <div class="feature-info">
                 <h4 data-i18n="features.f4.title">Tiling Essentials</h4>
@@ -318,24 +321,20 @@
     </div>
   </footer>
 
-  <!-- Mobile-Only Scroll-Following Geometric Tile Accent -->
-  <div class="mobile-scroll-follower" id="mobile-scroll-follower" aria-hidden="true">
-    <div class="mobile-scroll-track">
-      <div class="mobile-scroll-fill" id="mobile-scroll-fill"></div>
-    </div>
-    <div class="mobile-scroll-tile" id="mobile-scroll-tile">
-      <svg viewBox="0 0 40 40" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g class="tile-outer-group" id="mobile-tile-outer">
-          <rect x="8" y="8" width="24" height="24" rx="3" fill="rgba(255, 255, 255, 0.92)" stroke="#507B8C" stroke-width="1.75"/>
-          <rect x="12" y="12" width="16" height="16" rx="1.5" stroke="#507B8C" stroke-opacity="0.35" stroke-width="1"/>
-        </g>
-        <g class="tile-inner-group" id="mobile-tile-inner">
-          <polygon points="20,12 28,20 20,28 12,20" fill="#507B8C" fill-opacity="0.9"/>
-          <circle cx="20" cy="20" r="2.2" fill="#ffffff"/>
-        </g>
+  <!-- Mobile-Only Interactive Section-Aware Floating Pill -->
+  <button type="button" class="mobile-journey-pill" id="mobile-journey-pill" aria-label="Navigate sections">
+    <span class="pill-ring-wrap" aria-hidden="true">
+      <svg class="pill-progress-svg" viewBox="0 0 36 36" width="32" height="32">
+        <circle class="pill-ring-bg" cx="18" cy="18" r="15" />
+        <circle class="pill-ring-fg" id="pill-ring-fg" cx="18" cy="18" r="15" />
       </svg>
-    </div>
-  </div>
+      <span class="pill-icon" id="pill-icon">❖</span>
+    </span>
+    <span class="pill-text-wrap">
+      <span class="pill-label" id="pill-label">Explore Story</span>
+    </span>
+    <span class="pill-arrow" id="pill-arrow" aria-hidden="true">↓</span>
+  </button>
 
   <!-- Floating WhatsApp Button -->
   <a href="https://wa.me/9613852588" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">

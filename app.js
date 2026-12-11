@@ -165,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     localStorage.setItem('lang', lang);
+    window.dispatchEvent(new CustomEvent('storetiles:langchange', { detail: lang }));
   }
 
   const savedLang = localStorage.getItem('lang') === 'ar' ? 'ar' : 'en';
@@ -602,95 +603,239 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- MOBILE-ONLY SCROLL-FOLLOWING GEOMETRIC TILE ACCENT ---
-  const mobileFollower = document.getElementById('mobile-scroll-follower');
-  const mobileTile = document.getElementById('mobile-scroll-tile');
-  const mobileFill = document.getElementById('mobile-scroll-fill');
-  const mobileTileOuter = document.getElementById('mobile-tile-outer');
-  const mobileTileInner = document.getElementById('mobile-tile-inner');
+  // --- MOBILE-ONLY INTERACTIVE SECTION-AWARE SCROLL CHOREOGRAPHY ---
+  const journeyPill = document.getElementById('mobile-journey-pill');
+  const pillRingFg = document.getElementById('pill-ring-fg');
+  const pillIcon = document.getElementById('pill-icon');
+  const pillLabel = document.getElementById('pill-label');
+  const featuresWrap = document.getElementById('heritage-features');
+  const featuresSpineFill = document.getElementById('mobile-features-spine-fill');
+  const featureItems = Array.from(document.querySelectorAll('.heritage-features .feature-item'));
+  const contactItems = Array.from(document.querySelectorAll('#contact .contact-item'));
+  const mapContainer = document.querySelector('#contact .map-container');
+  const heroImageWrapper = document.querySelector('.hero-image-wrapper');
+  const heroSection = document.getElementById('hero');
+  const heritageSection = document.getElementById('heritage');
+  const contactSection = document.getElementById('contact');
 
-  if (mobileFollower && mobileTile && mobileFill) {
+  if (journeyPill && pillRingFg && pillIcon && pillLabel) {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let targetProgress = 0;
-    let currentProgress = 0;
-    let rafId = null;
-    let scrollIdleTimer = null;
+    const RING_CIRCUMFERENCE = 94.25;
 
-    function getScrollProgress() {
-      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      return Math.max(0, Math.min(1, window.scrollY / scrollable));
+    const stageConfig = {
+      hero: {
+        icon: '❖',
+        en: 'Explore Story',
+        ar: 'اكتشف قصتنا',
+        next: () => heritageSection
+      },
+      story: {
+        icon: '🏛',
+        en: 'Since 1999',
+        ar: 'منذ 1999',
+        next: () => featuresWrap
+      },
+      f1: {
+        icon: '01',
+        en: 'Sanitary Sets',
+        ar: 'أطقم صحية',
+        next: () => featureItems[1] || contactSection
+      },
+      f2: {
+        icon: '02',
+        en: 'Premium Tiles',
+        ar: 'بلاط فاخر',
+        next: () => featureItems[2] || contactSection
+      },
+      f3: {
+        icon: '03',
+        en: 'Water Mixers',
+        ar: 'خلاطات مياه',
+        next: () => featureItems[3] || contactSection
+      },
+      f4: {
+        icon: '04',
+        en: 'Tiling Essentials',
+        ar: 'مستلزمات التبليط',
+        next: () => contactSection
+      },
+      contact: {
+        icon: '📍',
+        en: 'Zalka Showroom',
+        ar: 'صالة عرض الزلقا',
+        next: () => mapContainer || heroSection
+      },
+      bottom: {
+        icon: '❖',
+        en: 'Back to Top',
+        ar: 'العودة للأعلى',
+        next: () => heroSection,
+        isTop: true
+      }
+    };
+
+    let activeStage = 'hero';
+    let morphTimer = null;
+    let scrollScheduled = false;
+
+    function getCurrentLang() {
+      return document.documentElement.lang === 'ar' ? 'ar' : 'en';
     }
 
-    function renderMobileFollower(progress) {
-      const travelY = Math.max(0, mobileFollower.clientHeight - mobileTile.offsetHeight);
-      const y = progress * travelY;
-      const isScrolling = mobileFollower.classList.contains('is-scrolling');
-      const scale = isScrolling && !prefersReducedMotion ? 1.08 : 1;
+    function applyPillStage(stageKey, animate) {
+      const cfg = stageConfig[stageKey] || stageConfig.hero;
+      const lang = getCurrentLang();
+      pillIcon.textContent = cfg.icon;
+      pillLabel.textContent = cfg[lang];
+      journeyPill.classList.toggle('is-top-mode', Boolean(cfg.isTop));
 
-      mobileTile.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale})`;
-      mobileFill.style.transform = `scaleY(${progress.toFixed(4)})`;
-
-      if (!prefersReducedMotion && mobileTileOuter && mobileTileInner) {
-        const outerDeg = 45 + progress * 360;
-        const innerDeg = -progress * 180;
-        mobileTileOuter.setAttribute('transform', `rotate(${outerDeg.toFixed(2)} 20 20)`);
-        mobileTileInner.setAttribute('transform', `rotate(${innerDeg.toFixed(2)} 20 20)`);
+      if (animate && !prefersReducedMotion) {
+        journeyPill.classList.remove('is-morphing');
+        void journeyPill.offsetWidth;
+        journeyPill.classList.add('is-morphing');
+        clearTimeout(morphTimer);
+        morphTimer = setTimeout(() => {
+          journeyPill.classList.remove('is-morphing');
+        }, 280);
       }
     }
 
-    function tickFollower() {
+    function updateMobileChoreography() {
+      scrollScheduled = false;
+
+      // Reset inline transforms on desktop viewports
       if (window.innerWidth > 768) {
-        rafId = null;
+        if (heroImageWrapper) heroImageWrapper.style.transform = '';
         return;
       }
 
-      const diff = targetProgress - currentProgress;
-      if (Math.abs(diff) < 0.0005) {
-        currentProgress = targetProgress;
-        renderMobileFollower(currentProgress);
-        rafId = null;
-        return;
-      }
+      const vh = window.innerHeight;
+      const focalY = vh * 0.54;
+      const scrollable = Math.max(1, document.documentElement.scrollHeight - vh);
+      const progress = Math.max(0, Math.min(1, window.scrollY / scrollable));
 
-      currentProgress += diff * 0.14;
-      renderMobileFollower(currentProgress);
-      rafId = requestAnimationFrame(tickFollower);
-    }
+      // Update circular progress ring on the floating pill
+      pillRingFg.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - progress)).toFixed(2);
 
-    function onMobileScroll() {
-      if (window.innerWidth > 768) return;
-
-      targetProgress = getScrollProgress();
-      mobileFollower.classList.add('is-scrolling');
-
-      clearTimeout(scrollIdleTimer);
-      scrollIdleTimer = setTimeout(() => {
-        mobileFollower.classList.remove('is-scrolling');
-        if (!rafId) {
-          renderMobileFollower(currentProgress);
+      // 1. Subtle Hero photo scroll-linked depth parallax
+      if (heroImageWrapper && heroSection && !prefersReducedMotion) {
+        const heroRect = heroSection.getBoundingClientRect();
+        if (heroRect.bottom > 0 && heroRect.top < vh) {
+          const heroProgress = Math.max(0, Math.min(1, -heroRect.top / Math.max(1, heroRect.height)));
+          const shiftY = (heroProgress * 18).toFixed(2);
+          const scale = (1 - heroProgress * 0.035).toFixed(4);
+          heroImageWrapper.style.transform = `translate3d(0, ${shiftY}px, 0) scale(${scale})`;
+        } else {
+          heroImageWrapper.style.transform = '';
         }
-      }, 220);
+      }
 
-      if (!rafId) {
-        rafId = requestAnimationFrame(tickFollower);
+      // 2. Scroll-drawn vertical spine & card spotlight through Features 01 -> 04
+      let activeFeatureStage = null;
+      if (featuresWrap && featuresSpineFill && featureItems.length > 0) {
+        const wrapRect = featuresWrap.getBoundingClientRect();
+        const spineProgress = Math.max(0, Math.min(1, (focalY - wrapRect.top) / Math.max(1, wrapRect.height)));
+        featuresSpineFill.style.transform = `scaleY(${spineProgress.toFixed(4)})`;
+
+        let closestItem = null;
+        let closestDist = Infinity;
+
+        featureItems.forEach(item => {
+          const rect = item.getBoundingClientRect();
+          const centerY = rect.top + rect.height / 2;
+          const isPassed = centerY <= focalY + 12;
+          item.classList.toggle('is-passed', isPassed);
+
+          if (rect.top < vh * 0.82 && rect.bottom > vh * 0.18) {
+            const dist = Math.abs(centerY - focalY);
+            if (dist < closestDist) {
+              closestDist = dist;
+              closestItem = item;
+            }
+          }
+        });
+
+        featureItems.forEach(item => {
+          const isCurrent = item === closestItem;
+          item.classList.toggle('is-active', isCurrent);
+          if (isCurrent) {
+            activeFeatureStage = item.getAttribute('data-stage');
+          }
+        });
+      }
+
+      // 3. Scroll-reactive Contact items & Google Map focus
+      let closestContact = null;
+      let closestContactDist = Infinity;
+      contactItems.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        if (rect.top < vh * 0.92) {
+          item.classList.add('is-inview');
+        }
+        if (rect.top < vh * 0.82 && rect.bottom > vh * 0.18) {
+          const dist = Math.abs((rect.top + rect.height / 2) - focalY);
+          if (dist < closestContactDist) {
+            closestContactDist = dist;
+            closestContact = item;
+          }
+        }
+      });
+      contactItems.forEach(item => {
+        item.classList.toggle('is-active', item === closestContact);
+      });
+
+      if (mapContainer) {
+        const mapRect = mapContainer.getBoundingClientRect();
+        mapContainer.classList.toggle('is-inview', mapRect.top < vh * 0.88);
+      }
+
+      // 4. Determine current journey stage for the interactive pill
+      let nextStage = 'hero';
+      if (progress >= 0.9) {
+        nextStage = 'bottom';
+      } else if (contactSection && contactSection.getBoundingClientRect().top <= focalY) {
+        nextStage = 'contact';
+      } else if (activeFeatureStage) {
+        nextStage = activeFeatureStage;
+      } else if (heritageSection && heritageSection.getBoundingClientRect().top <= focalY) {
+        nextStage = 'story';
+      }
+
+      if (nextStage !== activeStage) {
+        activeStage = nextStage;
+        applyPillStage(activeStage, true);
       }
     }
 
-    // Set initial position on mobile load
-    if (window.innerWidth <= 768) {
-      targetProgress = getScrollProgress();
-      currentProgress = targetProgress;
-      renderMobileFollower(currentProgress);
+    function scheduleChoreography() {
+      if (!scrollScheduled) {
+        scrollScheduled = true;
+        requestAnimationFrame(updateMobileChoreography);
+      }
     }
 
-    window.addEventListener('scroll', onMobileScroll, { passive: true });
-    window.addEventListener('resize', () => {
-      if (window.innerWidth <= 768) {
-        targetProgress = getScrollProgress();
-        currentProgress = targetProgress;
-        renderMobileFollower(currentProgress);
+    // Tap the pill to smoothly advance to the next landmark (or back to top)
+    journeyPill.addEventListener('click', () => {
+      const cfg = stageConfig[activeStage] || stageConfig.hero;
+      const targetEl = cfg.next ? cfg.next() : null;
+      if (cfg.isTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (targetEl) {
+        const y = targetEl.getBoundingClientRect().top + window.scrollY - 95;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       }
-    }, { passive: true });
+    });
+
+    // Keep pill label synced immediately when switching between EN and Arabic
+    window.addEventListener('storetiles:langchange', () => {
+      applyPillStage(activeStage, false);
+    });
+
+    window.addEventListener('scroll', scheduleChoreography, { passive: true });
+    window.addEventListener('resize', scheduleChoreography, { passive: true });
+
+    applyPillStage(activeStage, false);
+    updateMobileChoreography();
   }
 
 });
